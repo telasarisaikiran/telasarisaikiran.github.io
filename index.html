@@ -1,391 +1,354 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telasari Sai Kiran | Portfolio</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Telasari Sai Kiran — M.Tech Mechanical Engineering, IIT Guwahati. CFD, thermal engineering, FSI, structural analysis and computational engineering.">
+<meta property="og:title" content="Telasari Sai Kiran — Simulation-driven Mechanical Engineering">
+<meta property="og:description" content="Engineering portfolio: CFD, thermal systems, FSI, structural mechanics and computational modelling.">
+<title>Telasari Sai Kiran — Mechanical Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+<canvas id="flow-canvas" aria-hidden="true"></canvas><div class="grid-overlay"></div><div class="cursor-glow"></div>
+<header class="nav"><a class="brand" href="#top">TSK<span> / ENGINEERING</span></a><button class="menu" aria-label="Toggle menu">☰</button><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="nav-resume" href="mailto:k.telasari@iitg.ac.in?subject=Resume%20Request">Resume ↗</a></nav></header>
+<main id="top">
+<section class="hero section-wrap">
+<div class="hero-copy reveal"><p class="eyebrow"><i></i> MECHANICAL ENGINEER · IIT GUWAHATI</p><h1>TELASARI<br><span>SAI KIRAN</span></h1><p class="degree">M.Tech Mechanical Engineering <b>· Fluids &amp; Thermal Engineering</b><br>Indian Institute of Technology Guwahati</p><p class="hero-line">Simulation-driven engineering for complex mechanical and thermal systems.</p><p class="muted hero-sub">Building computational solutions across fluid flow, thermal systems, structural mechanics and plant biomechanics.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn" href="#contact">Let's connect</a></div><div class="hero-tags"><span>CFD</span><span>Thermal Systems</span><span>FSI</span><span>CAE</span><span>Mechanical Design</span></div></div>
+<div class="hero-art reveal"><div class="art-label">FIG. 00 / POTENTIAL FLOW FIELD</div><div class="flow-legend"><span>STREAMLINES</span><span>CYLINDER MODEL</span></div><div class="hero-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="cylinder"></div><div class="crosshair">+</div></div><p class="art-foot">Illustrative flow visualization · move cursor to perturb</p></div>
+<div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+</section>
+
+<section id="about" class="section section-wrap"><div class="section-head reveal"><span class="index">01</span><div><p class="eyebrow">ABOUT</p><h2>Understanding physical systems through <em>modelling</em>, simulation and analysis.</h2></div></div><div class="about-grid"><div class="about-text reveal"><p>I am a Mechanical Engineering postgraduate student at <b>IIT Guwahati</b>, specializing in Fluids and Thermal Engineering. My engineering background spans computational fluid dynamics, thermal systems, structural analysis and mechanical design.</p><p>I work on engineering problems where physical systems can be understood and improved through modelling, simulation and data-driven analysis.</p><p>My current M.Tech research investigates water uptake, transpiration and xylem pressure in mung bean plants, combining sensor-based experiments with hydraulic modelling and fluid–structure interaction.</p><p class="bright">I am particularly interested in connecting engineering fundamentals with computational tools to solve practical engineering problems.</p></div><aside class="profile-card reveal">
+  <div class="profile-photo-frame">
+    <img src="assets/profile-photo.webp" alt="Portrait of Telasari Sai Kiran" loading="lazy">
+    <span class="profile-photo-corner top-left"></span>
+    <span class="profile-photo-corner bottom-right"></span>
+  </div>
+  <p class="profile-photo-caption"><span class="profile-status-dot"></span> MECHANICAL ENGINEER · IIT GUWAHATI</p>
+</aside></div></section>
+
+<section id="focus" class="section section-wrap"><div class="section-head reveal"><span class="index">02</span><div><p class="eyebrow">ENGINEERING FOCUS</p><h2>Six domains, one computational workflow.</h2></div></div><div class="focus-grid">
+<article class="focus-card reveal"><small>DOMAIN / 01</small><h3>CFD &amp; Fluids</h3><p>Fluid flow modelling, pressure distribution, transport phenomena and internal flow analysis.</p><code>∇ · u = 0</code></article>
+<article class="focus-card reveal"><small>DOMAIN / 02</small><h3>Thermal Systems</h3><p>Heat transfer, thermal management, conjugate heat transfer and energy systems.</p><code>q = −k∇T</code></article>
+<article class="focus-card reveal"><small>DOMAIN / 03</small><h3>Fluid–Structure Interaction</h3><p>Coupled fluid loading, elastic deformation and two-way interaction in compliant domains.</p><code>σ · n = −p n</code></article>
+<article class="focus-card reveal"><small>DOMAIN / 04</small><h3>Structural Analysis</h3><p>Stress, deformation, fatigue behaviour and design sensitivity using finite element methods.</p><code>K u = F</code></article>
+<article class="focus-card reveal"><small>DOMAIN / 05</small><h3>Combustion &amp; Engines</h3><p>Diesel combustion, fuel behaviour, engine performance and emissions-oriented simulation.</p><code>ṁ · h</code></article>
+<article class="focus-card reveal"><small>DOMAIN / 06</small><h3>Computational Methods</h3><p>Numerical modelling, MATLAB, Python-based analysis and data-driven engineering.</p><code>f(x) ≈ model</code></article>
+</div></section>
+
+<section id="projects" class="section section-wrap"><div class="section-head reveal"><span class="index">03</span><div><p class="eyebrow">SELECTED WORK</p><h2>Projects &amp; research.</h2><p class="muted">The EV battery thermal project has been removed as requested. The lower control arm project is retained.</p></div></div>
+<div class="project-list">
+<article class="project-card featured reveal"><div class="project-image mtech-rig-art" role="img" aria-label="Animated schematic of a two-chamber plant transpiration experiment with water rising through the stem and vapour bubbles in the upper chamber">
+<svg class="mtech-rig-svg" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="chamberGlass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a4f5ee" stop-opacity=".10"/><stop offset="1" stop-color="#4ba9bd" stop-opacity=".025"/></linearGradient>
+ <linearGradient id="waterFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#48dcd2" stop-opacity=".28"/><stop offset="1" stop-color="#1688b5" stop-opacity=".52"/></linearGradient>
+ <linearGradient id="stemFill" x1="0" x2="1"><stop stop-color="#55c99c"/><stop offset=".5" stop-color="#b1e9a2"/><stop offset="1" stop-color="#42b7a1"/></linearGradient>
+ <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g stroke="#78dcd7" stroke-width="2" fill="url(#chamberGlass)">
+ <rect x="150" y="32" width="460" height="164" rx="8"/>
+ <rect x="150" y="246" width="460" height="158" rx="8"/>
+ <path d="M150 196h460M150 246h460" stroke-dasharray="5 7" opacity=".45"/>
+</g>
+<g fill="#9cc6d0" font-family="monospace" font-size="13" letter-spacing="2">
+ <text x="170" y="58">UPPER CHAMBER / LEAF ZONE</text><text x="170" y="272">LOWER CHAMBER / ROOT ZONE</text>
+ <text x="625" y="116" font-size="10">RH + T</text><text x="625" y="330" font-size="10">SOIL</text>
+</g>
+<!-- Soil and water reservoir -->
+<path d="M153 326 Q260 316 380 328 T607 326 V400 H153Z" fill="url(#waterFill)"/>
+<path d="M153 326 Q260 316 380 328 T607 326" fill="none" stroke="#55e2dc" stroke-width="2"/>
+<g fill="#9b8060" opacity=".8"><circle cx="220" cy="358" r="4"/><circle cx="278" cy="380" r="5"/><circle cx="470" cy="354" r="4"/><circle cx="538" cy="380" r="5"/><circle cx="350" cy="374" r="4"/></g>
+<!-- Stem crossing chamber boundary -->
+<path d="M376 336 C370 298 386 272 379 238 C372 206 382 184 377 155 C372 126 388 106 379 88" fill="none" stroke="#1b5d4b" stroke-width="20" stroke-linecap="round"/>
+<path d="M376 336 C370 298 386 272 379 238 C372 206 382 184 377 155 C372 126 388 106 379 88" fill="none" stroke="url(#stemFill)" stroke-width="13" stroke-linecap="round"/>
+<!-- Roots -->
+<g fill="none" stroke="#b3d58d" stroke-width="3" stroke-linecap="round"><path d="M376 330q-35 18-53 48m53-44q20 18 32 45m-30-45q-7 24-6 53m8-53q40 2 58 27m-64-25q-43-4-64 15"/></g>
+<!-- Plant canopy -->
+<g fill="#5ed6a1" stroke="#a4f2bd" stroke-width="1.4">
+ <path d="M378 93C330 42 270 57 279 88c7 26 62 29 99 12Z"/>
+ <path d="M380 92C411 35 477 42 472 77c-4 28-55 37-92 23Z"/>
+ <path d="M379 88C363 30 393 14 410 39c14 22-7 44-31 58Z"/>
+ <path d="M377 104C329 93 310 120 337 137c17 11 32-9 40-25Z"/>
+</g>
+<g stroke="#d1ffe0" stroke-width="1" opacity=".75" fill="none"><path d="M378 101L294 78m84 23 75-42m-75 42 28-62m-28 62-39 26"/></g>
+<!-- Flowing water up the xylem -->
+<g fill="none" stroke="#b5fff5" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)">
+ <path class="xylem-flow flow-a" d="M372 320 C365 280 382 260 374 226 C367 194 382 171 374 139"/>
+ <path class="xylem-flow flow-b" d="M382 321 C377 286 391 260 382 230 C376 201 391 172 383 145"/>
+</g>
+<g fill="#aafff4"><path class="water-pulse p1" d="M367 285l7-10 7 10Z"/><path class="water-pulse p2" d="M376 213l7-10 7 10Z"/><path class="water-pulse p3" d="M368 159l7-10 7 10Z"/></g>
+<!-- Transpiration vapour bubbles -->
+<g fill="none" stroke="#8fe8ff" stroke-width="2">
+ <circle class="vapour-bubble b1" cx="318" cy="95" r="7"/><circle class="vapour-bubble b2" cx="446" cy="105" r="5"/><circle class="vapour-bubble b3" cx="422" cy="66" r="8"/><circle class="vapour-bubble b4" cx="345" cy="52" r="4"/>
+</g>
+<g fill="#9fefff" opacity=".75"><circle class="vapour-dot d1" cx="300" cy="111" r="3"/><circle class="vapour-dot d2" cx="460" cy="85" r="3"/><circle class="vapour-dot d3" cx="405" cy="43" r="2.5"/></g>
+<!-- Instrument cues -->
+<g stroke="#71d9d3" fill="#0a1d2b"><rect x="534" y="79" width="48" height="28" rx="4"/><rect x="534" y="290" width="48" height="28" rx="4"/></g>
+<g fill="#a9d3dc" font-family="monospace" font-size="10"><text x="543" y="97">DHT22</text><text x="541" y="308">YL-69</text></g>
+<path d="M557 107v42h-120" stroke="#71d9d3" stroke-dasharray="3 5" fill="none" opacity=".6"/>
+<path d="M557 318v22h-30" stroke="#71d9d3" stroke-dasharray="3 5" fill="none" opacity=".6"/>
+<g fill="#6de5dc" font-family="monospace" font-size="11"><text x="40" y="218">WATER UPTAKE ↑</text><path d="M115 225v65m-6-8 6 8 6-8" stroke="#6de5dc" fill="none" stroke-width="2"/></g>
+</svg>
+<span class="image-caption">M.TECH RESEARCH / TWO-CHAMBER TRANSPIRATION RIG</span></div><div class="project-info"><div class="project-meta"><span>P / 01</span><span>M.Tech Project</span><span class="live">● IN PROGRESS</span></div><h3>Non-Invasive Sensor-Based Investigation of Water Uptake, Transpiration and Xylem Pressure in Plants</h3><p>Experimental and numerical investigation of water transport in mung bean (<i>Vigna radiata</i>). A two-chamber setup monitors soil moisture, leaf-chamber humidity and stem optical response, while hydraulic modelling estimates xylem pressure variation.</p><div class="chips"><span>COMSOL</span><span>Arduino</span><span>MATLAB</span><span>FSI</span><span>Hydraulic Modelling</span></div><button class="text-link" data-open="mtp">Explore research details ↗</button></div></article>
+<article class="project-card reveal"><div class="project-image arm-art control-arm-animation" role="img" aria-label="Animated lower control arm schematic with two fixed left mounting ends and a vertically oscillating loaded right mounting eye">
+<svg class="control-arm-svg" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="armMetal" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#b9e6e9"/><stop offset=".35" stop-color="#4f94a7"/><stop offset="1" stop-color="#16394e"/></linearGradient>
+  <linearGradient id="armEdge" x1="0" x2="1"><stop stop-color="#54e4db"/><stop offset="1" stop-color="#7aaeff"/></linearGradient>
+  <filter id="armGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="loadArrow" markerWidth="9" markerHeight="9" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffb86b"/></marker>
+ </defs>
+ <g opacity=".16" stroke="#70cbd0" stroke-width="1">
+  <path d="M50 55H710M50 110H710M50 165H710M50 220H710M50 275H710"/>
+  <path d="M110 35V310M220 35V310M330 35V310M440 35V310M550 35V310M660 35V310"/>
+ </g>
+ <text x="42" y="34" fill="#9bbdc9" font-family="monospace" font-size="12" letter-spacing="2">LOWER CONTROL ARM / STATIC STRUCTURAL</text>
+ <!-- Fixed mounting ears on the left -->
+ <g class="fixed-supports">
+  <path d="M94 95L150 95L170 133L142 159L92 146Z" fill="url(#armMetal)" stroke="#8fe9e5" stroke-width="2"/>
+  <path d="M94 222L145 207L174 233L153 271L96 270Z" fill="url(#armMetal)" stroke="#8fe9e5" stroke-width="2"/>
+  <circle cx="116" cy="122" r="19" fill="#071a28" stroke="#a4e7e8" stroke-width="5"/>
+  <circle cx="119" cy="246" r="19" fill="#071a28" stroke="#a4e7e8" stroke-width="5"/>
+  <path d="M65 122H34M65 246H34" stroke="#6ce1dc" stroke-width="3"/>
+  <path d="M34 103V141M34 227V265" stroke="#6ce1dc" stroke-width="3"/>
+  <path d="M22 103l12-9 12 9M22 141l12 9 12-9M22 227l12-9 12 9M22 265l12 9 12-9" fill="none" stroke="#6ce1dc" stroke-width="2"/>
+  <text x="48" y="300" fill="#75d9d5" font-family="monospace" font-size="11">FIXED SUPPORTS</text>
+ </g>
+ <!-- Main control-arm body: two tapered arms converge at the loaded outer joint -->
+ <g class="arm-body">
+  <path d="M145 105C245 83 360 87 505 130L576 151L554 190C412 152 278 145 160 149Z" fill="url(#armMetal)" stroke="url(#armEdge)" stroke-width="3"/>
+  <path d="M151 224C270 218 401 204 554 172L579 195L517 234C371 271 252 276 143 265Z" fill="url(#armMetal)" stroke="url(#armEdge)" stroke-width="3"/>
+  <path d="M173 126C292 111 400 123 540 161M173 245C294 246 416 220 540 183" fill="none" stroke="#c7ffff" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M195 130L520 158M194 249L520 190" stroke="#0c2c40" stroke-opacity=".65" stroke-width="5"/>
+ </g>
+ <!-- Outer joint and load attachment move vertically while fixed supports remain still -->
+ <g class="loaded-joint">
+  <path d="M520 126Q563 107 607 126L637 155L637 198L607 226Q563 244 520 222L548 190L548 158Z" fill="url(#armMetal)" stroke="#8fe9e5" stroke-width="3"/>
+  <circle cx="602" cy="176" r="48" fill="url(#armMetal)" stroke="#a5f3ed" stroke-width="4"/>
+  <circle cx="602" cy="176" r="25" fill="#071a28" stroke="#6bd8d7" stroke-width="6"/>
+  <circle cx="602" cy="176" r="10" fill="#153b50" stroke="#9ce8e5" stroke-width="2"/>
+ </g>
+ <!-- Applied load arrow -->
+ <g class="load-indicator">
+  <path d="M602 42V101" stroke="#ffb86b" stroke-width="4" marker-end="url(#loadArrow)"/>
+  <text x="625" y="58" fill="#ffc27d" font-family="monospace" font-size="13">F</text>
+  <text x="625" y="76" fill="#b7cbd2" font-family="monospace" font-size="10">APPLIED LOAD</text>
+ </g>
+ <g fill="#a7c8d2" font-family="monospace" font-size="10">
+  <text x="635" y="247">OUTER</text><text x="635" y="260">JOINT</text>
+  <text x="50" y="325" opacity=".65">SCHEMATIC MOTION · NOT TO SCALE</text>
+ </g>
+</svg>
+<span class="image-caption">LOWER CONTROL ARM / FIXED INNER PIVOTS · VERTICAL LOAD AT OUTER JOINT</span>
+</div><div class="project-info"><div class="project-meta"><span>P / 02</span><span>Personal Project</span></div><h3>Lower Control Arm Structural Optimization</h3><p>Parametric structural study of a lower control arm using thickness and fillet variations, FEA simulations and regression-based analysis.</p><div class="chips"><span>ANSYS Static Structural</span><span>Python</span><span>FEA</span><span>Optimization</span></div><p class="project-note">48 ANSYS cases · ML surrogate modelling · unseen-geometry validation.</p><button class="text-link" data-open="controlarm">Explore research details ↗</button></div></article>
+<article class="project-card reveal"><div class="project-image underwater-art"><svg class="underwater-vehicle-svg" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="subHull" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a9c8d5"/><stop offset=".38" stop-color="#4c8299"/><stop offset="1" stop-color="#17374c"/></linearGradient><linearGradient id="subGlass" x1="0" x2="1"><stop stop-color="#8ff4ed"/><stop offset="1" stop-color="#367e99"/></linearGradient></defs>
+<g class="stream-group" fill="none" stroke-linecap="round">
+ <path class="sub-stream s1" d="M-20 95C145 95 180 95 275 135S500 95 790 95" stroke="#72e8df" stroke-width="2"/>
+ <path class="sub-stream s2" d="M-20 135C160 135 200 130 285 155S520 130 790 135" stroke="#72e8df" stroke-width="1.5"/>
+ <path class="sub-stream s3" d="M-20 180C150 180 205 180 270 180S510 180 790 180" stroke="#a0c6ff" stroke-width="1.5"/>
+ <path class="sub-stream s4" d="M-20 225C160 225 200 230 285 205S520 230 790 225" stroke="#72e8df" stroke-width="1.5"/>
+ <path class="sub-stream s5" d="M-20 265C145 265 180 265 275 225S500 265 790 265" stroke="#72e8df" stroke-width="2"/>
+</g>
+<g class="sub-vehicle">
+ <path d="M210 181Q250 124 360 126L493 145Q551 154 578 180Q550 208 493 217L360 236Q250 238 210 181Z" fill="url(#subHull)" stroke="#9cebe4" stroke-width="2.5"/>
+ <path d="M300 151Q340 133 400 142L446 153Q420 173 330 171Z" fill="url(#subGlass)" opacity=".85" stroke="#b5fff5"/>
+ <path d="M300 210Q348 224 404 212L447 201Q420 186 330 193Z" fill="#234d63" stroke="#8eddd9" opacity=".8"/>
+ <path d="M210 181L170 151L178 181L170 211Z" fill="#386c82" stroke="#9cebe4" stroke-width="2"/>
+ <path d="M365 129l-10-35 43 33M365 233l-10 35 43-33" fill="#35677d" stroke="#8eddd9" stroke-width="2"/>
+ <circle cx="490" cy="180" r="5" fill="#aafff4" filter="url(#subGlow)"/>
+ <path d="M510 166l18 14-18 14" fill="none" stroke="#b7fff5" stroke-width="2"/>
+</g>
+<g fill="#7eece4" opacity=".8"><circle class="sub-bubble sb1" cx="200" cy="160" r="4"/><circle class="sub-bubble sb2" cx="185" cy="200" r="3"/><circle class="sub-bubble sb3" cx="570" cy="146" r="4"/></g>
+<text x="35" y="48" fill="#9ec5d2" font-family="monospace" font-size="12" letter-spacing="3">UNDERWATER FLOW / CONCEPT</text>
+</svg><span class="image-caption">SURFACE ENGINEERING / RESEARCH</span></div><div class="project-info"><div class="project-meta"><span>P / 03</span><span>Research Exploration · 2026</span></div><h3>Research Exploration: Robust Superhydrophobic Coating for Underwater Vehicles</h3><p>Literature-based exploration of an epoxy composite coating concept using SiC/CNT-reinforced micro–nano texture, hydrophobic silica and PDMS to target water repellency, corrosion protection and reduced skin-friction drag.</p><div class="chips"><span>Literature Review</span><span>Superhydrophobicity</span><span>Epoxy / PDMS</span><span>SiC + CNT</span><span>Drag Reduction</span></div><button class="text-link" data-open="underwater">Explore research details ↗</button></div></article>
+<article class="project-card reveal"><div class="project-image engine-art"><svg class="diesel-engine-svg" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="cylMetal" x1="0" x2="1"><stop stop-color="#284a5e"/><stop offset=".5" stop-color="#9ab5bf"/><stop offset="1" stop-color="#294a60"/></linearGradient><linearGradient id="pistonMetal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d0e3e5"/><stop offset=".5" stop-color="#5d8796"/><stop offset="1" stop-color="#294b5b"/></linearGradient></defs>
+<text x="35" y="38" fill="#a9c4d1" font-family="monospace" font-size="12" letter-spacing="3">DIESEL COMBUSTION / 2D SCHEMATIC</text>
+<!-- Cylinder and head -->
+<path d="M275 65H490V290H275Z" fill="#102b3b" stroke="#83c6ce" stroke-width="3"/>
+<path d="M255 65H510V91H255Z" fill="url(#cylMetal)" stroke="#9edee0" stroke-width="2"/>
+<path d="M280 91H485V278H280Z" fill="#061521" stroke="#3d7588" stroke-width="2"/>
+<!-- Injector -->
+<path d="M365 30h34v32h-34z" fill="url(#cylMetal)" stroke="#b5e7e7" stroke-width="2"/>
+<path d="M374 62h16v25h-16z" fill="#a9c9d0" stroke="#d3f6f1"/>
+<path d="M379 87l-22 58m22-58-10 66m10-66 3 65m3-65 17 58" stroke="#ffca72" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8" class="fuel-spray"/>
+<g fill="#ffc66e"><circle class="fuel-drop fd1" cx="357" cy="137" r="3"/><circle class="fuel-drop fd2" cx="387" cy="145" r="3"/><circle class="fuel-drop fd3" cx="370" cy="126" r="2.5"/></g>
+<!-- Piston body and rings -->
+<g class="piston-motion">
+ <path d="M285 178H475V224H285Z" fill="url(#pistonMetal)" stroke="#c4e3e7" stroke-width="2"/>
+ <path d="M285 187H475M285 196H475" stroke="#173847" stroke-width="4"/>
+ <path d="M310 224H450L430 260H330Z" fill="#456d7e" stroke="#9ac6cf" stroke-width="2"/>
+ <path d="M380 260V306" stroke="#b3d3d9" stroke-width="12" stroke-linecap="round"/>
+</g>
+<!-- Crankshaft motion -->
+<circle cx="380" cy="310" r="25" fill="#17384a" stroke="#75cbd0" stroke-width="3"/>
+<circle cx="380" cy="310" r="7" fill="#b3e8e5"/>
+<path d="M380 310L413 292" stroke="#a7cbd2" stroke-width="9" stroke-linecap="round"/>
+<circle cx="413" cy="292" r="8" fill="#77d9d0" stroke="#d1ffff"/>
+<!-- Flow/combustion glow -->
+<ellipse class="combustion-flash" cx="380" cy="150" rx="55" ry="34" fill="#ff9e43" opacity=".0"/>
+<g stroke="#7ce7df" stroke-width="1.5" fill="none" opacity=".7"><path d="M260 105h-32m32 0-8-6m8 6-8 6M505 105h32m-32 0 8-6m-8 6 8 6"/></g>
+<text x="535" y="112" fill="#a9c4d1" font-family="monospace" font-size="11">INJECTOR</text><path d="M526 108h-102" stroke="#7ce7df" stroke-dasharray="3 4"/>
+<text x="535" y="208" fill="#a9c4d1" font-family="monospace" font-size="11">PISTON</text><path d="M526 204h-50" stroke="#7ce7df" stroke-dasharray="3 4"/>
+<text x="535" y="310" fill="#a9c4d1" font-family="monospace" font-size="11">CRANK</text><path d="M526 306h-100" stroke="#7ce7df" stroke-dasharray="3 4"/>
+</svg><span class="image-caption">COMBUSTION / B.TECH</span></div><div class="project-info"><div class="project-meta"><span>P / 04</span><span>B.Tech Project · 2024</span></div><h3>Experimental Investigation &amp; CFD Analysis of Low-Temperature Diesel Combustion</h3><p>Combined experimental and numerical study of a single-cylinder diesel engine. Investigated PCCI/RCCI operation at multiple loads and modelled in-cylinder combustion using ANSYS Forte and Chemkin.</p><div class="chips"><span>Kirloskar TV1</span><span>PCCI / RCCI</span><span>ANSYS Forte</span><span>Chemkin</span><span>CFD</span></div><button class="text-link" data-open="btech">Explore project details ↗</button></div></article>
+</div></section>
+
+<section id="experience" class="section section-wrap"><div class="section-head reveal"><span class="index">04</span><div><p class="eyebrow">EXPERIENCE</p><h2>Industry exposure.</h2></div></div><div class="timeline">
+<article class="timeline-item reveal"><div class="time">AUG 2026 — PRESENT<br><small>REMOTE</small></div><div><h3>Recharga Chargine Pvt. Ltd.</h3><p class="accent">Mechanical Engineering Intern</p><p class="muted">Engineering internship experience.</p></div></article>
+<article class="timeline-item reveal"><div class="time">DEC 2023 — JAN 2024<br><small>VISAKHAPATNAM</small></div><div><h3>BHEL</h3><p class="accent">Mechanical Engineering Intern</p><p class="muted">Fatigue data analysis of boiler-grade alloys and ultrasonic testing of ferritic weld coupons.</p><div class="chips"><span>NDT</span><span>Ultrasonic Testing</span><span>Fatigue Analysis</span></div></div></article>
+</div></section>
+
+<section id="skills" class="section section-wrap"><div class="section-head reveal"><span class="index">05</span><div><p class="eyebrow">TECHNICAL STACK</p><h2>Tools I work with.</h2></div></div><div class="skills-grid">
+<div class="skill-box reveal"><p class="eyebrow">CAE / SIMULATION</p><div class="skill-tags"><span>ANSYS Fluent</span><span>ANSYS Forte</span><span>ANSYS Mechanical</span><span>COMSOL Multiphysics</span><span>ABAQUS</span></div></div>
+<div class="skill-box reveal"><p class="eyebrow">CAD / DESIGN</p><div class="skill-tags"><span>SolidWorks</span><span>AutoCAD</span><span>3D Modelling</span><span>Design Optimization</span></div></div>
+<div class="skill-box reveal"><p class="eyebrow">PROGRAMMING / COMPUTATION</p><div class="skill-tags"><span>MATLAB</span><span>Python</span><span>C++</span><span>Numerical Methods</span><span>Data Analysis</span></div></div>
+<div class="skill-box reveal"><p class="eyebrow">ENGINEERING</p><div class="skill-tags"><span>CFD</span><span>Heat Transfer</span><span>FSI</span><span>FEA</span><span>Thermodynamics</span><span>Combustion</span></div></div>
+</div></section>
+
+<section id="education" class="section section-wrap"><div class="section-head reveal"><span class="index">06</span><div><p class="eyebrow">EDUCATION</p><h2>Academic foundation.</h2></div></div><div class="education-list">
+<article class="edu featured reveal"><span>01</span><div><h3>Indian Institute of Technology Guwahati</h3><p>M.Tech · Mechanical Engineering — Fluids &amp; Thermal Engineering</p><small>2025 — 2027</small></div><strong>8.78 <small>CPI</small></strong></article>
+<article class="edu reveal"><span>02</span><div><h3>Gayatri Vidya Parishad College of Engineering</h3><p>B.Tech · Mechanical Engineering</p><small>2021 — 2024</small></div><strong>9.17 <small>CGPA</small></strong></article>
+<article class="edu reveal"><span>03</span><div><h3>Diploma · Mechanical Engineering</h3><p>Andhra Pradesh</p></div><strong>91.72 <small>%</small></strong></article>
+<article class="edu reveal"><span>04</span><div><h3>Mahathi High School</h3><p>Secondary Education</p></div><strong>10.0 <small>CPI</small></strong></article>
+</div></section>
+
+<section class="section section-wrap"><div class="section-head reveal"><span class="index">07</span><div><p class="eyebrow">RECOGNITION</p><h2>Achievements &amp; certifications.</h2></div></div><div class="awards-grid"><article class="award reveal"><span>✳</span><div><h3>B.Tech Academic Excellence</h3><p>Silver Medalist</p></div></article><article class="award reveal"><span>✳</span><div><h3>AP ECET</h3><p>Integrated Rank 52</p></div></article><article class="award reveal"><span>◈</span><div><h3>ASNT Level II</h3><p>Non-Destructive Testing Certification</p></div></article><article class="award reveal"><span>◈</span><div><h3>MATLAB Onramp</h3><p>MathWorks</p></div></article><article class="award reveal"><span>◈</span><div><h3>SolidWorks</h3><p>CAD Certification</p></div></article></div></section>
+
+<section id="contact" class="section section-wrap contact"><div class="section-head reveal"><span class="index">08</span><div><p class="eyebrow">CONTACT</p><h2>Let's build something <em>engineering-driven.</em></h2><p class="muted">Interested in simulation, thermal systems, computational engineering or mechanical design? Let's connect.</p></div></div><div class="contact-grid"><div class="contact-links reveal"><a href="mailto:k.telasari@iitg.ac.in">✉ <span>EMAIL</span> k.telasari@iitg.ac.in</a><a href="mailto:telasarisaikiran53@gmail.com">✉ <span>ALTERNATE</span> telasarisaikiran53@gmail.com</a><a href="tel:+917032311615">⌕ <span>PHONE</span> +91-7032311615</a><a href="https://linkedin.com/in/telasarisaikiran" target="_blank">↗ <span>LINKEDIN</span> linkedin.com/in/telasarisaikiran</a><a href="https://telasarisaikiran.github.io" target="_blank">↗ <span>WEBSITE</span> telasarisaikiran.github.io</a></div><form id="contact-form" class="contact-form reveal"><label>Name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="120"></label><label>Subject<input name="subject" required maxlength="150"></label><label>Message<textarea name="message" rows="5" minlength="10" maxlength="2000" required></textarea></label><button class="btn primary" type="submit">Prepare email ↗</button><p id="form-status" class="muted"></p></form></div></section>
+</main>
+<footer><a class="brand" href="#top">TSK<span> / ENGINEERING</span></a><p>Designed around engineering fundamentals · IIT Guwahati</p><a href="#top">BACK TO TOP ↑</a></footer>
+
+<div class="modal" id="mtp-modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel"><button class="modal-close" data-close aria-label="Close">×</button><p class="eyebrow">M.TECH RESEARCH · IIT GUWAHATI</p><h2>Non-Invasive Sensor-Based Investigation of Water Uptake, Transpiration and Xylem Pressure in Plants</h2><p class="muted">Mung bean (<i>Vigna radiata</i>) · Supervisor: Dr. Pranab Kumar Mondal</p><div class="modal-section"><h3>Research objective</h3><p>Develop a non-invasive sensor-based experimental system to monitor soil water availability, transpiration-related chamber humidity and stem optical response, then use the measured water-transport rate in hydraulic calculations and a branched-xylem FSI model.</p></div><div class="modal-section"><h3>Experimental architecture</h3><p>The plant is arranged across two transparent chambers: roots and soil in the lower chamber; leaves in the upper chamber. The stem passes through the middle optical measurement zone.</p><div class="image-gallery"><figure><img src="assets/two-chamber-schematic.jpeg" alt="Two chamber experimental rig schematic"><figcaption>Two-chamber experimental concept</figcaption></figure><figure><img src="assets/mung-bean-upper-chamber.jpeg" alt="Mung bean plant in upper chamber"><figcaption>Plant and upper chamber</figcaption></figure><figure><img src="assets/soil-moisture-experiment.png" alt="Soil moisture sensor experiment"><figcaption>Soil moisture calibration arrangement</figcaption></figure><figure><img src="assets/ir-stem-measurement.jpeg" alt="Optical modules placed around plant stem"><figcaption>Stem optical measurement zone</figcaption></figure></div></div><div class="modal-section"><h3>Sensor and data acquisition system</h3><ul><li><b>YL-69:</b> soil moisture measurement through analog output to Arduino Uno 1 pin A0.</li><li><b>DHT22:</b> upper-chamber temperature and relative humidity; data pin to D2 on Arduino Uno 1.</li><li><b>MAX30105 optical modules:</b> source and detector roles on separate Arduino Uno boards, using I²C SDA A4 and SCL A5.</li><li><b>Three Arduino Uno boards:</b> soil/environmental data, IR source operation and detector acquisition are separated; the report notes that time synchronization is required to compare streams.</li></ul><div class="image-gallery wiring"><figure><img src="assets/sensor-wiring-overview.jpeg" alt="Wiring overview"><figcaption>Sensor wiring overview</figcaption></figure><figure><img src="assets/dht22-arduino-wiring.jpeg" alt="DHT22 Arduino wiring"><figcaption>DHT22 and Arduino</figcaption></figure><figure><img src="assets/max30105-wiring.jpeg" alt="MAX30105 wiring"><figcaption>MAX30105 module wiring</figcaption></figure></div></div><div class="modal-section"><h3>YL-69 calibration result</h3><p>Calibration was performed with 100 g of oven-dried soil and water additions from 0 to 70 mL. The four-parameter sigmoid fit reported <b>R² = 0.99673</b> and <b>RMSE = 17.81 ADC</b>. The report gives fitted parameters U = 1002.5 ADC, L = 321.6 ADC, x₀ = 20.04 mL and s = 1.681 mL.</p><img class="wide-image" src="assets/yl69-sigmoid-calibration.png" alt="YL-69 sigmoid calibration curve"><p class="fineprint">The calibration curve applies to the reported 100 g soil sample and calibration procedure.</p></div><div class="modal-section"><h3>Water balance and pressure estimation</h3><p>Soil water depletion is used to estimate root uptake after accounting for soil evaporation. The upper-chamber humidity is converted to absolute humidity and liquid-water-equivalent vapour accumulation. Chamber leakage, air exchange, condensation and plant water storage are identified as terms that must be considered before equating vapour accumulation with total transpiration.</p><div class="equation">Q = V̇<sub>uptake</sub> = ΔV<sub>uptake</sub> / Δt</div><p>Hydraulic pressure is estimated using the Hagen–Poiseuille relation for parallel vessels, with gravity and a capillary contribution included only where a physical meniscus is justified. The report also considers a branched xylem geometry with fluid–structure interaction.</p></div><div class="modal-section"><h3>Preliminary findings and current status</h3><p>The report documents sensor standardization, setup assembly and initial calibration. It states that the plant experiments under the four soil-moisture / illumination conditions are the next stage. The optical measurements are preliminary and are not yet a direct measurement of xylem flow or pressure; further calibration is required.</p><p class="fineprint">Source: user's M.Tech Phase I report and presentation. Values and status are represented as documented in those materials, not as independently validated measurements.</p></div><button class="btn primary" data-close>Close research details</button></div></div>
+
+<div class="modal" id="btech-modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel"><button class="modal-close" data-close aria-label="Close">×</button><p class="eyebrow">B.TECH MAJOR PROJECT · 2023–2024</p><h2>Experimental Investigation &amp; CFD Analysis of Low-Temperature Diesel Combustion</h2><p class="muted">Gayatri Vidya Parishad College of Engineering · Mechanical Engineering</p>
+
+<div class="modal-section"><h3>01 / Experimental investigation</h3><p><b>Engine:</b> Kirloskar TV1, single-cylinder, four-stroke, water-cooled diesel engine. The experimental report lists an 87.5 mm bore, 110 mm stroke, compression ratio of 17.5, 661 cc displacement and rated power of 5.2 kW at 1500 rpm. Its parameter table also records a test speed of 1350 rpm.</p><p><b>Combustion strategies:</b> PCCI using diesel and RCCI using petrol as the low-reactivity fuel with diesel as the high-reactivity fuel. Tests covered 20%, 60% and 100% load, with pilot and main injection timings varied. Performance and emissions parameters included BTH, BSFC, CO, HC and NOx.</p><div class="image-gallery"><figure><img src="assets/btech-rcci-rig.webp" alt="RCCI experimental engine rig"><figcaption>RCCI experimental engine arrangement</figcaption></figure><figure><img src="assets/btech-egr-emissions-setup.webp" alt="EGR arrangement used for emissions-related experiments"><figcaption>EGR arrangement for emissions-related experiments</figcaption></figure><figure><img src="assets/btech-engine-test-express.webp" alt="Legion Brothers Engine Test Express engine monitoring software"><figcaption>Legion Brothers’ Engine Test Express — engine performance and combustion monitoring</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>02 / Experimental performance and emissions results</h3><p>Experimental response maps are plotted against pilot injection timing (PI) and main injection timing (MI). The uploaded result figures are presented individually below.</p><div class="image-gallery"><figure><img src="assets/btech-bte-experimental-result.webp" alt="Brake thermal efficiency response surface"><figcaption>Brake thermal efficiency (BTH) vs PI and MI</figcaption></figure><figure><img src="assets/btech-bsfc-experimental-result.webp" alt="Brake specific fuel consumption response surface"><figcaption>Brake specific fuel consumption (BSFC) vs PI and MI</figcaption></figure><figure><img src="assets/btech-co-experimental-result.webp" alt="Carbon monoxide emissions response surface"><figcaption>CO emissions vs PI and MI</figcaption></figure><figure><img src="assets/btech-nox-experimental-result.webp" alt="Nitrogen oxides emissions response surface"><figcaption>NOx emissions vs PI and MI</figcaption></figure></div><div class="result-callouts"><div><strong>49.5%</strong><span>Reported BTH · 100% load, 15 QPI</span></div><div><strong>0.341 ppm</strong><span>Minimum CO · 20% load, 15 QPI</span></div><div><strong>30 ppm</strong><span>Minimum HC · 20% load, 15 QPI</span></div><div><strong>11 ppm</strong><span>Minimum NOx · 100% load, 15 QPI</span></div></div><h4>Experimental observations reported</h4><ul><li>Higher BTH was reported for pilot injection in the 50°–90° BTDC range; main injection timing below 22° BTDC was recommended for better efficiency.</li><li>Low BSFC was associated with pilot injection at 70°–90° BTDC and main injection at 15°–18° BTDC.</li><li>Low CO was reported for pilot injection at 50°–70° BTDC and main injection later than 20° BTDC.</li><li>Low HC was associated with pilot injection at 60°–90° BTDC and main injection earlier than 18° BTDC.</li><li>Low NOx was reported for pilot injection at 50°–90° BTDC and main injection earlier than 18° BTDC.</li></ul><p>The report proposes pilot injection at 50° BTDC and main injection at 20° BTDC as a compromise across efficiency and emissions. It also reports RCCI combustion as approximately 2 percentage points more efficient than PCCI and a 3% increase over turbocharged PCCI in a separate comparison. These comparisons are retained as stated in the supplied project findings.</p></div>
+
+<div class="modal-section"><h3>03 / ANSYS Forte simulation methodology</h3><p>The simulation workflow included piston-bowl geometry preparation, sector mesh generation and in-cylinder combustion modelling. The sector mesh was generated for the engine sector, and Chemkin chemistry was used with the ANSYS Forte solver.</p><div class="image-gallery"><figure><img src="assets/btech-forte-sector-mesh.webp" alt="Sector mesh generated for ANSYS Forte"><figcaption>Sector mesh generated for the simulation</figcaption></figure></div><p class="fineprint">The supplied project notes identify Chemkin as the chemistry solver used in the workflow.</p></div>
+
+<div class="modal-section"><h3>04 / Simulation validation and temperature results</h3><p>The supplied comparison plot shows the simulated and practical cylinder-pressure traces. The project reports approximately <b>3% deviation</b> between the simulated and experimental pressure results.</p><div class="image-gallery"><figure><img src="assets/btech-pressure-validation-3percent.webp" alt="Simulated and practical cylinder pressure comparison"><figcaption>Simulated vs practical cylinder pressure — reported deviation approximately 3%</figcaption></figure><figure><img src="assets/btech-temperature-crank-angle.webp" alt="Temperature versus crank angle from simulation"><figcaption>In-cylinder temperature vs crank angle</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>05 / ANSYS Forte flow-field and combustion contours</h3><p>Crank-angle-resolved velocity contours show the evolution of the in-cylinder flow field around injection and combustion. Additional scalar fields are labelled from the legends in the supplied ANSYS images.</p><div class="image-gallery"><figure><img src="assets/btech-velocity-crank-angle-sequence.webp" alt="Velocity magnitude contours at crank angles minus 25 to zero degrees"><figcaption>Velocity magnitude sequence · CA −25° to 0°</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>06 / ANSYS Forte simulation videos</h3><p>Video animations are set to autoplay, loop continuously and remain muted while this project detail window is open. Use the video controls if you want to pause or change playback.</p><div class="video-grid"><figure><video src="assets/btech-fuel-vapour-animation.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Fuel-vapour mass-fraction animation</figcaption></figure><figure><video src="assets/btech-velocity-animation.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Velocity-magnitude animation</figcaption></figure></div><p class="fineprint">Two simulation videos have been added from the uploaded files. A third can be added when you provide it.</p></div>
+<button class="btn primary" data-close>Close project details</button></div></div>
+
+<div class="modal" id="underwater-modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel" role="dialog" aria-modal="true" aria-label="Underwater coating research details"><div class="modal-top"><span class="label-mono">RESEARCH EXPLORATION / 03</span><button class="modal-x" data-close aria-label="Close">×</button></div><h2>Robust Superhydrophobic Coating for Underwater Vehicles</h2><p class="modal-lead">A research exploration into a mechanically reinforced, low-surface-energy coating concept for underwater surfaces. The work combines literature review, material-selection rationale, proposed fabrication steps and expected performance targets.</p>
+
+<div class="modal-section"><h3>01 / Research motivation</h3><p>Conventional superhydrophobic textures can trap an air layer and reduce liquid–solid contact, but their micro–nano features may be vulnerable to abrasion and damage. The research explored a composite coating concept intended to balance water repellency, mechanical robustness and corrosion protection.</p><div class="image-gallery"><figure><img src="assets/underwater-wetting-states.jpeg" alt="Wetting states from superhydrophilic to superhydrophobic"><figcaption>Wetting-state comparison from the supplied presentation</figcaption></figure><figure><img src="assets/underwater-sic-particle-micrograph.jpeg" alt="Silicon carbide particle micrograph"><figcaption>Silicon carbide particle morphology</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>02 / Proposed material architecture</h3><p>The proposed formulation combines epoxy as the adhesive and structural matrix, SiC particles and CNTs as reinforcing constituents, hydrophobic silica to build surface texture, and PDMS to lower surface energy. The presentation also describes surface modification of SiC using KH-550 and stearic acid (STA), followed by CNT incorporation.</p><div class="image-gallery"><figure><img src="assets/underwater-sic-cnt-hybrid-particles.jpeg" alt="Schematic of modified hybrid particles and low surface energy material"><figcaption>Conceptual SiC/CNT/STA hybrid particle structure</figcaption></figure><figure><img src="assets/underwater-composite-dispersion.png" alt="Composite ingredients and dispersion schematic"><figcaption>Composite ingredients and dispersion concept</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>03 / Proposed coating workflow</h3><p>The proposed sequence is: prepare an epoxy–curing-agent base solution in solvent; apply the base layer to a substrate; prepare and disperse the modified particles, hydrophobic silica, epoxy and PDMS; spray the composite layer; then cure the coating. These are proposed process steps from the project presentation, not a claim that the coating was fabricated and validated.</p><div class="image-gallery"><figure><img src="assets/underwater-coating-fabrication-process.png" alt="Coating preparation, spraying and curing process"><figcaption>Proposed base-layer application and curing workflow</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>04 / Research equations and physical basis</h3><p><strong>Young’s equation</strong> relates the equilibrium contact angle to the solid–vapour, solid–liquid and liquid–vapour interfacial energies:</p><div class="equation-card"><span>cos θ = (γ<sub>SV</sub> − γ<sub>SL</sub>) / γ<sub>LV</sub></span><small>Interfacial-energy balance for an ideal smooth surface.</small></div><p><strong>Wenzel model</strong> describes complete liquid penetration into roughness:</p><div class="equation-card"><span>cos θ<sub>W</sub> = r cos θ<sub>Y</sub></span><small>r is the roughness ratio (actual area / projected area).</small></div><p><strong>Cassie–Baxter model</strong> describes a composite solid–air interface:</p><div class="equation-card"><span>cos θ<sub>CB</sub> = f<sub>s</sub>(cos θ<sub>Y</sub> + 1) − 1</span><small>f<sub>s</sub> is the fraction of projected area in contact with liquid; the remaining area is associated with trapped air.</small></div><p>The supplied presentation also includes a Basset-history-force term in its mathematical-model section:</p><figure class="equation-figure"><img src="assets/underwater-basset-equation.png" alt="Basset history force term as shown in the supplied project presentation"><figcaption>Basset history term reproduced from the project presentation.</figcaption></figure><p class="fineprint">Young, Wenzel and Cassie–Baxter relations are included as supporting wetting-theory equations from published research. The Basset term is shown as it appears in the presentation; it is not presented as a validated drag prediction for the coating.</p></div>
+
+<div class="modal-section"><h3>05 / Proposed characterization and evaluation</h3><ul class="modal-list"><li><strong>Wettability:</strong> water contact angle (CA) and sliding angle (SA).</li><li><strong>Surface chemistry:</strong> FT-IR and XPS to examine functional groups and chemical modification.</li><li><strong>Surface morphology:</strong> SEM to inspect micro–nano texture.</li><li><strong>Durability:</strong> mechanical friction/wear and chemical stability under acidic, basic, UV and saline exposure.</li><li><strong>Corrosion:</strong> electrochemical evaluation of substrate protection.</li><li><strong>Hydrodynamics:</strong> compare drag or wall-shear response with an uncoated reference under matched flow conditions; assess whether an air layer remains stable.</li></ul><div class="image-gallery"><figure><img src="assets/underwater-sem-characterization.png" alt="Scanning electron microscope schematic"><figcaption>SEM — proposed surface morphology characterization</figcaption></figure><figure><img src="assets/underwater-xps-characterization.jpeg" alt="X-ray photoelectron spectroscopy schematic"><figcaption>XPS — proposed surface chemistry characterization</figcaption></figure></div></div>
+
+<div class="modal-section"><h3>06 / Expected outcomes stated in the presentation</h3><p>The following are <strong>expected targets/projections</strong> listed in the project slides, not measured results:</p><div class="metric-grid"><div class="metric"><strong>10–20%</strong><span>Potential drag-reduction range</span></div><div class="metric"><strong>20–30%</strong><span>Projected durability improvement</span></div><div class="metric"><strong>15–25%</strong><span>Expected surface-roughness increase</span></div><div class="metric"><strong>3–5%</strong><span>Contact-angle increase stated in slides</span></div></div><p class="fineprint">The presentation describes these as expected outcomes. They should not be interpreted as experimentally demonstrated values. The contact-angle percentage wording in the source is retained as a projected increase; no absolute contact-angle measurement is supplied.</p></div>
+
+<div class="modal-section"><h3>07 / Key research challenge</h3><p>The central challenge is to retain a stable air–water interface under underwater pressure and flow while protecting the fragile micro–nano texture from wear. A high contact angle alone does not prove drag reduction: slip length, near-wall flow and air-layer stability also need evaluation.</p><p class="fineprint">Project status: research exploration and conceptual coating proposal based on the supplied presentation and literature review. No completed coating fabrication, SEM/XPS measurements, corrosion tests or drag-reduction experiments are claimed.</p></div>
+<button class="btn primary" data-close>Close research details</button></div></div>
 
 
-<!-- Sidebar -->
 
-<div class="sidebar">
+<div class="modal" id="controlarm-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Lower control arm FEA and machine learning research details">
+    <div class="modal-top"><span class="label-mono">STRUCTURAL ANALYSIS / ML SURROGATE · PROJECT 02</span><button class="modal-x" data-close aria-label="Close">×</button></div>
+    <h2>Lower Control Arm Structural Optimization &amp; Machine-Learning Surrogates</h2>
+    <p class="modal-lead">A 48-case ANSYS design-of-experiments study coupled with machine-learning regression models to predict total deformation and peak von Mises stress from plate thickness, fillet radius and applied load.</p>
 
-    <div class="profile">
-
-        <img src="images/profile_pic.jpeg" alt="Sai Kiran">
-
-        <h2>Telasari Sai Kiran</h2>
-
-        <p>M.Tech | IIT Guwahati</p>
-
+    <div class="modal-section">
+      <h3>01 / ANSYS static structural results</h3>
+      <p>The lower control arm was evaluated using a full-factorial design matrix. The supplied ANSYS contour images show the total-deformation and equivalent (von Mises) stress fields for the illustrated case.</p>
+      <div class="image-gallery controlarm-contours">
+        <figure><img src="assets/control-arm-total-deformation.webp" alt="ANSYS total deformation contour of the lower control arm"><figcaption>Total deformation · maximum shown: 2.4283 mm</figcaption></figure>
+        <figure><img src="assets/control-arm-von-mises-stress.webp" alt="ANSYS equivalent von Mises stress contour of the lower control arm"><figcaption>Equivalent von Mises stress · maximum shown: 305.2 MPa</figcaption></figure>
+      </div>
+      <p class="fineprint">These maxima belong to the specific contour cases shown in the supplied screenshots; they are not universal maxima across all 48 DOE cases.</p>
     </div>
 
-    <ul>
-
-        <li>
-            <a href="#intro">
-                <i class="fas fa-home"></i>
-                Intro
-            </a>
-        </li>
-
-        <li>
-            <a href="#featured">
-                <i class="fas fa-star"></i>
-                Featured
-            </a>
-        </li>
-
-        <li>
-            <a href="#portfolio">
-                <i class="fas fa-th"></i>
-                Portfolio
-            </a>
-        </li>
-
-        <li>
-            <a href="#about">
-                <i class="fas fa-user"></i>
-                About Me
-            </a>
-        </li>
-
-        <li>
-            <a href="#achievements">
-                <i class="fas fa-trophy"></i>
-                Achievements
-            </a>
-        </li>
-
-        <li>
-            <a href="#contact">
-                <i class="fas fa-envelope"></i>
-                Contact
-            </a>
-        </li>
-
-    </ul>
-
-    <div class="socials">
-
-        <a href="https://linkedin.com/in/telasarisaikiran" target="_blank">
-            <i class="fab fa-linkedin"></i>
-        </a>
-
-        <a href="https://github.com/telasarisaikiran" target="_blank">
-            <i class="fab fa-github"></i>
-        </a>
-
-        <a href="mailto:telasarisaikiran53@gmail.com">
-            <i class="fas fa-envelope"></i>
-        </a>
-
+    <div class="modal-section">
+      <h3>02 / Design of experiments</h3>
+      <p>A full-factorial matrix of 4 plate thicknesses × 3 fillet radii × 4 applied loads produced 48 ANSYS cases.</p>
+      <div class="parameter-grid">
+        <div><span>Plate thickness</span><strong>21.4 · 23.4 · 25.4 · 27.4 mm</strong></div>
+        <div><span>Fillet radius</span><strong>1.5 · 2.5 · 3.5 mm</strong></div>
+        <div><span>Applied load</span><strong>2002 · 2972 · 3840 · 4782 N</strong></div>
+        <div><span>Predicted outputs</span><strong>Deformation (mm) · von Mises stress (MPa)</strong></div>
+      </div>
+      <p>The workflow covered ANSYS Static Structural simulations, dataset preparation in Python, benchmarking of 8+ regression approaches and validation using leave-one-geometry-out cross-validation.</p>
     </div>
 
+    <div class="modal-section">
+      <h3>03 / Cross-validation on unseen geometries</h3>
+      <p>The headline scores below use leave-one-geometry-out validation: every test fold holds out a complete geometry that the model has not seen during training.</p>
+      <div class="model-results">
+        <div class="model-result">
+          <span class="result-label">TOTAL DEFORMATION</span>
+          <strong>Gaussian Process Regression</strong>
+          <div class="result-metrics"><div><small>R²</small><b>0.9999</b></div><div><small>RMSE</small><b>0.0125 mm</b></div></div>
+        </div>
+        <div class="model-result stress-result">
+          <span class="result-label">PEAK VON MISES STRESS</span>
+          <strong>Linear Support Vector Regression</strong>
+          <div class="result-metrics"><div><small>R²</small><b>0.9207</b></div><div><small>RMSE</small><b>26.8 MPa</b></div></div>
+        </div>
+      </div>
+      <figure class="wide-research-figure"><img src="assets/control-arm-parity-plots.webp" alt="Cross-validated predicted versus ANSYS actual parity plots for unseen geometries"><figcaption>Predicted vs ANSYS actual values · leave-one-geometry-out cross-validation. Deformation predictions closely follow the ideal parity line; stress predictions show greater scatter.</figcaption></figure>
+    </div>
+
+    <div class="modal-section">
+      <h3>04 / Model benchmark</h3>
+      <p>More than eight regression approaches were benchmarked. The model comparison below reports the supplied leave-one-geometry-out R² scores.</p>
+      <figure class="wide-research-figure"><img src="assets/control-arm-model-benchmark.webp" alt="Model benchmark R squared scores for total deformation and maximum von Mises stress"><figcaption>Benchmark comparison · total deformation: GPR (ARD-RBF) R² = 0.9999; stress: linear SVR R² = 0.9207.</figcaption></figure>
+    </div>
+
+    <div class="modal-section">
+      <h3>05 / Design trends and physical interpretation</h3>
+      <figure class="wide-research-figure"><img src="assets/control-arm-data-trends.webp" alt="Thickness-deformation trends, stress versus load and stress-per-kilonewton heatmap"><figcaption>DOE trends: deformation decreases with thickness; stress rises linearly with load for a fixed geometry; stress per kN varies irregularly with thickness and fillet radius.</figcaption></figure>
+      <ul class="modal-list">
+        <li><strong>Deformation:</strong> decreases approximately with thickness to the power −3.1 (reported trend).</li>
+        <li><strong>Load scaling:</strong> stress is linear in applied load for a fixed geometry, supporting the factorized form below.</li>
+        <li><strong>Geometry sensitivity:</strong> stress per kN varies irregularly across thickness and fillet radius. For example, the 23.4 mm thickness / 1.5 mm fillet combination is higher than 21.4 mm / 1.5 mm in the supplied heatmap.</li>
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h3>06 / Governing relationships used in the surrogate strategy</h3>
+      <div class="equation-card"><span>σ<sub>vM</sub>(t,r,F) = g(t,r) · F</span><small>Stress factorization: for a fixed geometry, peak von Mises stress scales linearly with applied load.</small></div>
+      <div class="equation-card"><span>δ ≈ C · t<sup>−3.1</sup></span><small>Approximate deformation–thickness trend observed in the DOE data; an empirical trend, not a universal design law.</small></div>
+      <p class="fineprint">Here t is plate thickness, r is fillet radius, F is applied load, σ<sub>vM</sub> is peak von Mises stress and δ is total deformation.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>07 / Why validation strategy mattered</h3>
+      <p>Because stress and deformation scale linearly with load for a fixed geometry, the 48 DOE rows represent only 12 independent geometries. A plain leave-one-out split can place load cases from the same geometry in both training and test sets, making the task easier and inflating the apparent stress score.</p>
+      <div class="comparison-callout"><span>Stress R² · easier split</span><strong>0.9996</strong><small>New loads on geometries already represented in training · secondary result only.</small></div>
+      <div class="comparison-callout"><span>Stress R² · headline split</span><strong>0.9207</strong><small>Whole geometries held out · more realistic test of generalization to unseen geometries.</small></div>
+    </div>
+
+    <div class="modal-section">
+      <h3>08 / Limitations and next steps</h3>
+      <ul class="modal-list">
+        <li>Stress irregularity may be influenced by mesh sensitivity around the fillet; this is a hypothesis, not a confirmed cause.</li>
+        <li>Planned: mesh-convergence study and/or hot-spot stress assessment around critical fillets.</li>
+        <li>Planned: add geometries using Latin-hypercube sampling, with one load case per geometry to reduce redundant load-scaled samples.</li>
+      </ul>
+      <p class="fineprint">Tools: ANSYS Static Structural · Python · scikit-learn. Role/workflow described from the supplied project brief: ran the 48-case ANSYS DOE, developed regression surrogates and evaluated model performance using geometry-held-out validation.</p>
+    </div>
+    <button class="btn primary" data-close>Close research details</button>
+  </div>
 </div>
 
-<!-- Main Content -->
-
-<div class="content">
-
-    <!-- Intro -->
-
-    <section id="intro" class="hero">
-
-        <div class="overlay">
-
-            <h1>Welcome! I'm Telasari Sai Kiran</h1>
-
-            <h2>
-                M.Tech Student <br>
-                Fluid & Thermal Engineering <br>
-                Indian Institute of Technology Guwahati
-            </h2>
-
-            <p>
-                Exploring Fluid Flow, Heat Transfer,
-                Combustion, Multiphase Flow and Scientific
-                Computing through Simulation, Research and
-                Engineering Applications.
-            </p>
-
-            <a href="#portfolio" class="btn">
-                Explore My Work
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- Featured -->
-
-    <section id="featured">
-
-        <h2>Featured Works</h2>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <h3>Plant Water Uptake &amp; Transpiration Research</h3>
-
-                <p>
-                    Non-invasive sensor-based investigation of soil water uptake, leaf-chamber transpiration conditions and water transport in mung bean, supported by branched-xylem hydraulic modelling.
-                </p>
-
-            </div>
-
-        <div class="card">
-
-                <h3>Lower control arm optimization</h3>
-
-                <p>
-                     topology optimization of automotive
-                     lower control arm using FEA and developing
-                     ML models for Structural Analysis.
-                </p>
-
-            </div>
-<div class="card">
-
-                <h3>ANSYS Forte Combustion Analysis</h3>
-
-                <p>
-                    Numerical analysis of a diesel engine
-                    including combustion modelling and emission
-                    characteristics validation.
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>Technical Stack</h3>
-
-                <p>
-                    ANSYS Fluent, ANSYS Forte, MATLAB,
-                    Python, CATIA V5 and SolidWorks for
-                    engineering simulations and modelling.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- Portfolio -->
-
-<section id="portfolio">
-
-<h2>Portfolio</h2>
-
-<div class="project-grid">
-
-
-    <!-- Academic Projects -->
-
-    <div class="project-card">
-
-        <img src="images/academicprojects.png"
-            alt="Academic Projects">
-
-        <p style="padding:0 20px 20px 20px;">
-
-            Research-oriented projects involving
-            Computational Fluid Dynamics (CFD),
-            Heat Transfer, Combustion Modelling,
-            Multiphase Flow and Numerical Methods.
-
-        </p>
-
-        <a href="academic.html">
-
-            Explore Projects
-
-        </a>
-
-    </div>
-
-
-
-
-    <!-- Personal Projects -->
-
-    <div class="project-card">
-
-        <img src="images/personalprojects.png"
-            alt="Personal Projects">
-
-        <p style="padding:0 20px 20px 20px;">
-
-            Self-driven engineering projects involving Machine Learning and Mechanical System Design.
-
-        </p>
-
-        <a href="personal.html">
-
-            Explore Projects
-
-        </a>
-
-    </div>
-
-
-</div>
-
-</section>
-
-
-    <!-- About -->
-
-    <section id="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am currently pursuing M.Tech in Fluid and
-            Thermal Engineering at IIT Guwahati with strong
-            interests in Computational Fluid Dynamics (CFD),
-            Multiphase Flow, Heat Transfer, Combustion
-            Modelling and Scientific Computing.
-        </p>
-
-        <br>
-
-        <p>
-            My work integrates simulation, experimentation
-            and computational techniques to solve complex
-            engineering problems ranging from biological
-            fluid systems to thermal management in electric
-            vehicles.
-        </p>
-
-        <br>
-
-        <p>
-            I am passionate about research-driven engineering
-            solutions and continuously strive to expand my
-            expertise in modelling, numerical methods and
-            advanced thermal-fluid sciences.
-        </p>
-
-    </section>
-
-
-    <!-- Achievements -->
-
-    <section id="achievements">
-
-        <h2>Achievements</h2>
-
-        <ul>
-
-            <li>🥈 Academic Excellence Silver Medal (B.Tech)</li>
-
-            <li>🏅 ECET State Rank 33 (Mechanical Engineering)</li>
-
-            <li>🎓 B.Tech CGPA : 9.16</li>
-
-            <li>📜 ASNT Level II Certification (NDT)</li>
-
-            <li>🏛️ M.Tech - IIT Guwahati</li>
-
-        </ul>
-
-    </section>
-
-
-    <!-- Contact -->
-
-    <!-- Contact -->
-
-<section id="contact">
-
-    <h2>Contact</h2>
-
-    <p>
-        <strong>Email :</strong>
-        telasarisaikiran53@gmail.com
-    </p>
-
-    <p>
-        <strong>Institute Email :</strong>
-        k.telasari@iitg.ac.in
-    </p>
-
-    <p>
-        <strong>LinkedIn :</strong>
-        linkedin.com/in/telasarisaikiran
-    </p>
-
-    <p>
-        <strong>GitHub :</strong>
-        github.com/telasarisaikiran
-    </p>
-
-</section>
-
-
-
-<!-- Comments Section -->
-
-<section id="comments">
-
-    <h2>Leave Your Feedback</h2>
-
-    <p>
-        Feel free to share your valuable feedback,
-        suggestions or comments about my portfolio.
-    </p>
-
-    <br>
-
-    <form class="comment-form">
-
-        <input type="text"
-            placeholder="Enter Your Name"
-            required>
-
-
-        <input type="email"
-            placeholder="Enter Your Email"
-            required>
-
-
-        <textarea rows="6"
-            placeholder="Write Your Comments Here..."
-            required>
-        </textarea>
-
-
-        <button type="submit"
-            class="btn">
-
-            Submit
-
-        </button>
-
-    </form>
-
-</section>
-
-</body>
-
-</html>
-…
+<script src="script.js"></script>
+</body></html>
