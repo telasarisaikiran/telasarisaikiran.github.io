@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Experimental Investigation and CFD Analysis of Low-Temperature Diesel Combustion — Telasari Sai Kiran.">
+<title>Diesel Engine Project | Telasari Sai Kiran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.project-page{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:36px clamp(18px,4vw,64px) 90px}
+.project-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.project-nav a{color:#77ded9;text-decoration:none;font:12px 'DM Mono',monospace;letter-spacing:.08em}
+.project-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:28px;align-items:stretch}
+.viewer-shell{min-height:520px;border:1px solid rgba(105,211,215,.28);background:radial-gradient(ellipse at 50% 42%,#17384b 0,#0b1b2a 55%,#06111c 100%);position:relative;overflow:hidden}
+.viewer-shell canvas{display:block;width:100%;height:100%;min-height:520px;touch-action:none}
+.viewer-label{position:absolute;z-index:2;top:18px;left:20px;color:#76dcd7;font:11px 'DM Mono',monospace;letter-spacing:.12em}
+.viewer-help{position:absolute;bottom:16px;left:20px;right:20px;color:#a8bdca;font:11px 'DM Mono',monospace;line-height:1.6;pointer-events:none}
+.viewer-actions{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:2}
+.viewer-actions button{background:#102738;border:1px solid #326071;color:#dff9f7;padding:8px 10px;border-radius:4px;cursor:pointer;font:11px 'DM Mono',monospace}
+.project-heading{padding:20px 4px}.project-heading .eyebrow{color:#65d8d2;font:11px 'DM Mono',monospace;letter-spacing:.12em}
+.project-heading h1{font:600 clamp(30px,4vw,54px)/1.08 'Space Grotesk',sans-serif;color:#e5f0f7;margin:24px 0}
+.project-heading p{color:#a9bdca;line-height:1.75}.project-heading .project-back{display:inline-block;margin-top:20px;color:#70dcd7;text-decoration:none}
+.project-content{max-width:1040px;margin:48px auto 0}.project-content h2{font:600 clamp(28px,4vw,42px)/1.15 'Space Grotesk',sans-serif;color:#e7f1f7;margin:0 0 18px}
+.project-content .modal-lead{font-size:16px;line-height:1.75;color:#b7c9d5;margin-bottom:36px}
+.project-content .modal-section{padding:28px 0;border-top:1px solid rgba(140,180,198,.2)}
+.project-content .modal-section h3{color:#65d8d2;font:500 20px 'Space Grotesk',sans-serif}
+.project-content .modal-section p,.project-content li{color:#a9bdca;line-height:1.75}
+.project-content img{max-width:100%;height:auto}.project-content figure{margin:18px 0}
+.project-content figcaption{color:#91aab8;font-size:12px;margin-top:8px}
+.project-content .image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-content .image-gallery img{width:100%;border:1px solid rgba(140,180,198,.18);border-radius:5px}
+.project-content .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-content video{width:100%;background:#02070c;border:1px solid rgba(140,180,198,.2);border-radius:5px}
+.project-content .fineprint{font-size:12px;color:#829aa8}
+@media(max-width:850px){.project-hero{grid-template-columns:1fr}.viewer-shell,.viewer-shell canvas{min-height:390px}}
+@media(max-width:620px){.project-content .image-gallery,.project-content .video-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="flow-canvas" aria-hidden="true"></canvas><div class="grid-overlay"></div><div class="cursor-glow"></div>
+<main class="project-page">
+<nav class="project-nav"><a href="../../">← TELASARI SAI KIRAN / PORTFOLIO</a><a href="../../#projects">ALL PROJECTS ↗</a></nav>
+<section class="project-hero">
+<div class="viewer-shell">
+<span class="viewer-label">CAD MODEL / PISTON GEOMETRY</span>
+<div class="viewer-actions"><button id="reset-view" type="button">RESET VIEW</button><button id="wire-toggle" type="button">WIREFRAME</button></div>
+<canvas id="cad-viewer"></canvas>
+<p class="viewer-help" id="viewer-status">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+</div>
+<div class="project-heading">
+<p class="eyebrow">B.TECH MAJOR PROJECT · 2023–2024</p>
+<h1>Experimental Investigation &amp; CFD Analysis of Low-Temperature Diesel Combustion</h1>
+<p>Experimental investigation of PCCI/RCCI combustion and in-cylinder CFD simulation using ANSYS Forte and Chemkin. The project combines engine performance and emissions measurements with numerical pressure and temperature predictions.</p>
+<p><strong>Tools:</strong> ANSYS Forte · Chemkin · CATIA V5 · Engine Test Express</p>
+<a class="project-back" href="../../#projects">← Back to selected projects</a>
+</div>
+</section>
+<section class="project-content">
+<h2>Project overview</h2>
+<p class="modal-lead">A combined experimental and numerical study of a single-cylinder diesel engine. Experimental tests examined combustion strategies and injection timing, while the CFD workflow modelled in-cylinder combustion and compared simulated pressure against experimental data.</p>
+<div class="modal-section"><h3>01 / Experimental setup</h3>
+<p><b>Engine:</b> Kirloskar TV1, single-cylinder, four-stroke, water-cooled diesel engine. PCCI and RCCI operating strategies were investigated at multiple loads by varying pilot and main injection timings. Performance and emissions parameters included brake thermal efficiency, brake specific fuel consumption, CO, HC and NOx.</p>
+<div class="image-gallery">
+<figure><img src="../../assets/btech-rcci-rig.webp" alt="RCCI experimental engine rig"><figcaption>RCCI experimental engine arrangement</figcaption></figure>
+<figure><img src="../../assets/btech-egr-emissions-setup.webp" alt="EGR arrangement for emissions testing"><figcaption>EGR arrangement used for emissions-related experiments</figcaption></figure>
+<figure><img src="../../assets/btech-engine-test-express.webp" alt="Engine Test Express software"><figcaption>Legion Brothers’ Engine Test Express</figcaption></figure>
+<figure><img src="../../assets/btech-rcci-experimental-setup.jpeg" alt="RCCI experimental setup"><figcaption>Experimental setup</figcaption></figure>
+</div></div>
+<div class="modal-section"><h3>02 / Experimental performance and emissions</h3>
+<p>Experimental response maps were evaluated against pilot injection timing (PI) and main injection timing (MI).</p>
+<div class="image-gallery">
+<figure><img src="../../assets/btech-bte-experimental-result.webp" alt="Brake thermal efficiency response"><figcaption>Brake thermal efficiency vs PI and MI</figcaption></figure>
+<figure><img src="../../assets/btech-bsfc-experimental-result.webp" alt="Brake specific fuel consumption response"><figcaption>Brake specific fuel consumption vs PI and MI</figcaption></figure>
+<figure><img src="../../assets/btech-co-experimental-result.webp" alt="Carbon monoxide response"><figcaption>CO emissions vs PI and MI</figcaption></figure>
+<figure><img src="../../assets/btech-nox-experimental-result.webp" alt="NOx response"><figcaption>NOx emissions vs PI and MI</figcaption></figure>
+</div>
+<ul>
+<li>Reported BTH reached 49.5% at 100% load and 15 QPI.</li>
+<li>Low BSFC was associated with pilot injection at 70°–90° BTDC and main injection at 15°–18° BTDC.</li>
+<li>Minimum reported CO was 0.341 ppm at 20% load and 15 QPI.</li>
+<li>Minimum reported HC was 30 ppm at 20% load and 15 QPI.</li>
+<li>Minimum reported NOx was 11 ppm at 100% load and 15 QPI.</li>
+</ul>
+<p>The project findings proposed pilot injection at 50° BTDC and main injection at 20° BTDC as a compromise across efficiency and emissions.</p>
+</div>
+<div class="modal-section"><h3>03 / ANSYS Forte simulation methodology</h3>
+<p>The numerical workflow included piston-bowl geometry preparation, sector mesh generation and in-cylinder combustion modelling. Chemkin chemistry was used with the ANSYS Forte solver.</p>
+<div class="image-gallery">
+<figure><img src="../../assets/btech-forte-sector-mesh.webp" alt="ANSYS Forte sector mesh"><figcaption>Sector mesh generated for the simulation</figcaption></figure>
+<figure><img src="../../assets/btech-piston-bowl-geometry.jpeg" alt="Piston bowl geometry"><figcaption>Piston-bowl geometry used in the model</figcaption></figure>
+<figure><img src="../../assets/btech-forte-mesh.jpeg" alt="ANSYS Forte mesh"><figcaption>Engine mesh detail</figcaption></figure>
+<figure><img src="../../assets/btech-simulation-validation.jpeg" alt="Simulation validation workflow"><figcaption>Simulation validation workflow</figcaption></figure>
+</div></div>
+<div class="modal-section"><h3>04 / Simulation validation and temperature</h3>
+<p>The simulated cylinder-pressure result was compared with the experimental pressure trace. The project reports approximately 3% deviation.</p>
+<div class="image-gallery">
+<figure><img src="../../assets/btech-pressure-validation-3percent.webp" alt="Simulated and experimental cylinder pressure"><figcaption>Simulated vs experimental cylinder pressure · approximately 3% deviation</figcaption></figure>
+<figure><img src="../../assets/btech-temperature-crank-angle.webp" alt="Cylinder temperature versus crank angle"><figcaption>In-cylinder temperature vs crank angle</figcaption></figure>
+</div></div>
+<div class="modal-section"><h3>05 / Flow-field and combustion visualizations</h3>
+<div class="image-gallery">
+<figure><img src="../../assets/btech-velocity-crank-angle-sequence.webp" alt="Velocity contours over crank angle"><figcaption>Velocity magnitude sequence</figcaption></figure>
+<figure><img src="../../assets/btech-fuel-vapour-mass-fraction-ca-minus165.webp" alt="Fuel vapour mass fraction contour"><figcaption>Fuel-vapour mass fraction contour</figcaption></figure>
+</div>
+<div class="video-grid">
+<figure><video src="../../assets/btech-fuel-vapour-animation.mp4" muted loop autoplay playsinline controls preload="metadata"></video><figcaption>Fuel-vapour mass-fraction animation</figcaption></figure>
+<figure><video src="../../assets/btech-velocity-animation.mp4" muted loop autoplay playsinline controls preload="metadata"></video><figcaption>Velocity-magnitude animation</figcaption></figure>
+</div>
+</div>
+<p class="fineprint">Project results and observations are presented as documented in the supplied project material.</p>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('cad-viewer');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,.01,100000);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.screenSpacePanning=true;
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x142638,2));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(4,7,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0x54d9e3,1.2);fill.position.set(-5,2,-4);scene.add(fill);
+const grid=new THREE.GridHelper(12,24,0x286071,0x183747);grid.material.transparent=true;grid.material.opacity=.25;scene.add(grid);
+let model=null,wire=false,initialPosition=null,initialTarget=null;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function frame(obj){const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const d=Math.max(size.x,size.y,size.z)||1;camera.position.set(d*1.9,d*1.25,d*2.3);camera.near=d/1000;camera.far=d*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.minDistance=d*.4;controls.maxDistance=d*12;initialPosition=camera.position.clone();initialTarget=controls.target.clone();}
+new GLTFLoader().load('../../assets/piston.GLB',gltf=>{model=gltf.scene;model.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.side=THREE.DoubleSide;});}});scene.add(model);frame(model);document.getElementById('viewer-status').textContent='Model loaded · Drag to rotate · Scroll to zoom · Right-drag to pan';resize();},undefined,error=>{console.error(error);document.getElementById('viewer-status').textContent='Model could not load. Confirm assets/piston.GLB exists with exact capitalisation.';});
+document.getElementById('reset-view').addEventListener('click',()=>{if(!initialPosition)return;camera.position.copy(initialPosition);controls.target.copy(initialTarget);controls.update();});
+document.getElementById('wire-toggle').addEventListener('click',()=>{if(!model)return;wire=!wire;model.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.wireframe=wire);}});});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}resize();animate();window.addEventListener('resize',resize);
+</script>
+</body></html>
