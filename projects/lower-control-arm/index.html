@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111c"><meta name="description" content="Lower Control Arm Structural Optimization and Machine-Learning Surrogates — Telasari Sai Kiran."><title>Lower Control Arm | Telasari Sai Kiran</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../styles.css">
+<style>
+.project-page{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:36px clamp(18px,4vw,64px) 90px}.project-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.project-nav a{color:#77ded9;text-decoration:none;font:12px 'DM Mono',monospace;letter-spacing:.08em}.project-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:28px;align-items:stretch}.viewer-shell{min-height:520px;border:1px solid rgba(105,211,215,.28);background:radial-gradient(ellipse at 50% 42%,#17384b 0,#0b1b2a 55%,#06111c 100%);position:relative;overflow:hidden}.viewer-shell canvas{display:block;width:100%;height:100%;min-height:520px;touch-action:none}.viewer-label{position:absolute;z-index:2;top:18px;left:20px;color:#76dcd7;font:11px 'DM Mono',monospace;letter-spacing:.12em}.viewer-help{position:absolute;bottom:16px;left:20px;right:20px;color:#a8bdca;font:11px 'DM Mono',monospace;line-height:1.6;pointer-events:none}.viewer-actions{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:2}.viewer-actions button{background:#102738;border:1px solid #326071;color:#dff9f7;padding:8px 10px;border-radius:4px;cursor:pointer;font:11px 'DM Mono',monospace}.project-heading{padding:20px 4px}.project-heading .eyebrow{color:#65d8d2;font:11px 'DM Mono',monospace;letter-spacing:.12em}.project-heading h1{font:600 clamp(30px,4vw,54px)/1.08 'Space Grotesk',sans-serif;color:#e5f0f7;margin:24px 0}.project-heading p{color:#a9bdca;line-height:1.75}.project-heading .project-back{display:inline-block;margin-top:20px;color:#70dcd7;text-decoration:none}.project-content{max-width:1040px;margin:48px auto 0}.project-content h2{font:600 clamp(28px,4vw,42px)/1.15 'Space Grotesk',sans-serif;color:#e7f1f7;margin:0 0 18px}.project-content .modal-lead{font-size:16px;line-height:1.75;color:#b7c9d5;margin-bottom:36px}.project-content .modal-section{padding:28px 0;border-top:1px solid rgba(140,180,198,.2)}.project-content .modal-section h3{color:#65d8d2;font:500 20px 'Space Grotesk',sans-serif}.project-content .modal-section p,.project-content li{color:#a9bdca;line-height:1.75}.project-content img{max-width:100%;height:auto}.project-content figure{margin:18px 0}.project-content figcaption{color:#91aab8;font-size:12px;margin-top:8px}.project-content .image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project-content .image-gallery figure{min-width:0}.project-content .wide-research-figure img{width:100%}.project-content .parameter-grid,.project-content .model-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-content .parameter-grid>div,.project-content .model-result,.project-content .comparison-callout,.project-content .equation-card{padding:18px;border:1px solid rgba(120,190,202,.22);background:rgba(13,32,47,.7);margin:12px 0}.project-content .parameter-grid span,.project-content .result-label{display:block;color:#72d9d4;font:11px 'DM Mono',monospace;margin-bottom:8px}.project-content .parameter-grid strong,.project-content .model-result strong{color:#e4f0f5}.project-content .result-metrics{display:flex;gap:30px;margin-top:18px}.project-content .result-metrics small{display:block;color:#9bb3c0}.project-content .result-metrics b{color:#fff;font-size:22px}.project-content .equation-card span{color:#e7f4f6;font-size:20px}.project-content .equation-card small{display:block;color:#9bb3c0;margin-top:8px}.project-content .comparison-callout strong{display:block;color:#fff;font-size:28px;margin:5px 0}.project-content .fineprint{font-size:12px;color:#8199a8}.project-content .modal-list{padding-left:22px}.project-content .modal-list li{margin:8px 0}
+@media(max-width:900px){.project-hero{grid-template-columns:1fr}.viewer-shell,.viewer-shell canvas{min-height:420px}.project-heading{padding:10px 2px}.project-content{margin-top:30px}}@media(max-width:560px){.project-page{padding-top:20px}.viewer-shell,.viewer-shell canvas{min-height:340px}.project-content .image-gallery,.project-content .parameter-grid,.project-content .model-results{grid-template-columns:1fr}}
+</style></head><body><canvas id="flow-canvas" aria-hidden="true"></canvas><div class="grid-overlay"></div><div class="cursor-glow"></div>
+<main class="project-page"><div class="project-nav"><a href="../../#projects">← BACK TO PORTFOLIO</a><a href="../../">TSK / ENGINEERING</a></div>
+<section class="project-hero"><div class="viewer-shell"><div class="viewer-label">INTERACTIVE CAD MODEL / LOWER CONTROL ARM</div><div class="viewer-actions"><button id="reset-view" type="button">RESET VIEW</button><button id="wireframe" type="button">WIREFRAME</button></div><canvas id="cad-viewer" aria-label="Interactive 3D lower control arm CAD model"></canvas><div class="viewer-help">DRAG TO ROTATE · SCROLL TO ZOOM · RIGHT-DRAG TO PAN</div></div><div class="project-heading"><p class="eyebrow">STRUCTURAL ANALYSIS / ML SURROGATE · PROJECT 02</p><h1>Lower Control Arm Structural Optimization &amp; Machine-Learning Surrogates</h1><p>A 48-case ANSYS design-of-experiments study coupled with machine-learning regression models to predict total deformation and peak von Mises stress from plate thickness, fillet radius and applied load.</p><p>Explore the supplied CAD geometry interactively. Drag the model to inspect it from different angles.</p><a class="project-back" href="../../#projects">← View all projects</a></div></section>
+<section class="project-content">    <h2>Lower Control Arm Structural Optimization &amp; Machine-Learning Surrogates</h2>
+    <p class="modal-lead">A 48-case ANSYS design-of-experiments study coupled with machine-learning regression models to predict total deformation and peak von Mises stress from plate thickness, fillet radius and applied load.</p>
+
+    <div class="modal-section">
+      <h3>01 / ANSYS static structural results</h3>
+      <p>The lower control arm was evaluated using a full-factorial design matrix. The supplied ANSYS contour images show the total-deformation and equivalent (von Mises) stress fields for the illustrated case.</p>
+      <div class="image-gallery controlarm-contours">
+        <figure><img src="../../assets/control-arm-total-deformation.webp" alt="ANSYS total deformation contour of the lower control arm"><figcaption>Total deformation · maximum shown: 2.4283 mm</figcaption></figure>
+        <figure><img src="../../assets/control-arm-von-mises-stress.webp" alt="ANSYS equivalent von Mises stress contour of the lower control arm"><figcaption>Equivalent von Mises stress · maximum shown: 305.2 MPa</figcaption></figure>
+      </div>
+      <p class="fineprint">These maxima belong to the specific contour cases shown in the supplied screenshots; they are not universal maxima across all 48 DOE cases.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>02 / Design of experiments</h3>
+      <p>A full-factorial matrix of 4 plate thicknesses × 3 fillet radii × 4 applied loads produced 48 ANSYS cases.</p>
+      <div class="parameter-grid">
+        <div><span>Plate thickness</span><strong>21.4 · 23.4 · 25.4 · 27.4 mm</strong></div>
+        <div><span>Fillet radius</span><strong>1.5 · 2.5 · 3.5 mm</strong></div>
+        <div><span>Applied load</span><strong>2002 · 2972 · 3840 · 4782 N</strong></div>
+        <div><span>Predicted outputs</span><strong>Deformation (mm) · von Mises stress (MPa)</strong></div>
+      </div>
+      <p>The workflow covered ANSYS Static Structural simulations, dataset preparation in Python, benchmarking of 8+ regression approaches and validation using leave-one-geometry-out cross-validation.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>03 / Cross-validation on unseen geometries</h3>
+      <p>The headline scores below use leave-one-geometry-out validation: every test fold holds out a complete geometry that the model has not seen during training.</p>
+      <div class="model-results">
+        <div class="model-result">
+          <span class="result-label">TOTAL DEFORMATION</span>
+          <strong>Gaussian Process Regression</strong>
+          <div class="result-metrics"><div><small>R²</small><b>0.9999</b></div><div><small>RMSE</small><b>0.0125 mm</b></div></div>
+        </div>
+        <div class="model-result stress-result">
+          <span class="result-label">PEAK VON MISES STRESS</span>
+          <strong>Linear Support Vector Regression</strong>
+          <div class="result-metrics"><div><small>R²</small><b>0.9207</b></div><div><small>RMSE</small><b>26.8 MPa</b></div></div>
+        </div>
+      </div>
+      <figure class="wide-research-figure"><img src="../../assets/control-arm-parity-plots.webp" alt="Cross-validated predicted versus ANSYS actual parity plots for unseen geometries"><figcaption>Predicted vs ANSYS actual values · leave-one-geometry-out cross-validation. Deformation predictions closely follow the ideal parity line; stress predictions show greater scatter.</figcaption></figure>
+    </div>
+
+    <div class="modal-section">
+      <h3>04 / Model benchmark</h3>
+      <p>More than eight regression approaches were benchmarked. The model comparison below reports the supplied leave-one-geometry-out R² scores.</p>
+      <figure class="wide-research-figure"><img src="../../assets/control-arm-model-benchmark.webp" alt="Model benchmark R squared scores for total deformation and maximum von Mises stress"><figcaption>Benchmark comparison · total deformation: GPR (ARD-RBF) R² = 0.9999; stress: linear SVR R² = 0.9207.</figcaption></figure>
+    </div>
+
+    <div class="modal-section">
+      <h3>05 / Design trends and physical interpretation</h3>
+      <figure class="wide-research-figure"><img src="../../assets/control-arm-data-trends.webp" alt="Thickness-deformation trends, stress versus load and stress-per-kilonewton heatmap"><figcaption>DOE trends: deformation decreases with thickness; stress rises linearly with load for a fixed geometry; stress per kN varies irregularly with thickness and fillet radius.</figcaption></figure>
+      <ul class="modal-list">
+        <li><strong>Deformation:</strong> decreases approximately with thickness to the power −3.1 (reported trend).</li>
+        <li><strong>Load scaling:</strong> stress is linear in applied load for a fixed geometry, supporting the factorized form below.</li>
+        <li><strong>Geometry sensitivity:</strong> stress per kN varies irregularly across thickness and fillet radius. For example, the 23.4 mm thickness / 1.5 mm fillet combination is higher than 21.4 mm / 1.5 mm in the supplied heatmap.</li>
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h3>06 / Governing relationships used in the surrogate strategy</h3>
+      <div class="equation-card"><span>σ<sub>vM</sub>(t,r,F) = g(t,r) · F</span><small>Stress factorization: for a fixed geometry, peak von Mises stress scales linearly with applied load.</small></div>
+      <div class="equation-card"><span>δ ≈ C · t<sup>−3.1</sup></span><small>Approximate deformation–thickness trend observed in the DOE data; an empirical trend, not a universal design law.</small></div>
+      <p class="fineprint">Here t is plate thickness, r is fillet radius, F is applied load, σ<sub>vM</sub> is peak von Mises stress and δ is total deformation.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>07 / Why validation strategy mattered</h3>
+      <p>Because stress and deformation scale linearly with load for a fixed geometry, the 48 DOE rows represent only 12 independent geometries. A plain leave-one-out split can place load cases from the same geometry in both training and test sets, making the task easier and inflating the apparent stress score.</p>
+      <div class="comparison-callout"><span>Stress R² · easier split</span><strong>0.9996</strong><small>New loads on geometries already represented in training · secondary result only.</small></div>
+      <div class="comparison-callout"><span>Stress R² · headline split</span><strong>0.9207</strong><small>Whole geometries held out · more realistic test of generalization to unseen geometries.</small></div>
+    </div>
+
+    <div class="modal-section">
+      <h3>08 / Limitations and next steps</h3>
+      <ul class="modal-list">
+        <li>Stress irregularity may be influenced by mesh sensitivity around the fillet; this is a hypothesis, not a confirmed cause.</li>
+        <li>Planned: mesh-convergence study and/or hot-spot stress assessment around critical fillets.</li>
+        <li>Planned: add geometries using Latin-hypercube sampling, with one load case per geometry to reduce redundant load-scaled samples.</li>
+      </ul>
+      <p class="fineprint">Tools: ANSYS Static Structural · Python · scikit-learn. Role/workflow described from the supplied project brief: ran the 48-case ANSYS DOE, developed regression surrogates and evaluated model performance using geometry-held-out validation.</p>
+    </div>
+</section></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('cad-viewer');
+const scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(38,1,0.01,100000);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.screenSpacePanning=true;
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x142638,2.0));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(4,7,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0x54d9e3,1.2);fill.position.set(-5,2,-4);scene.add(fill);
+const grid=new THREE.GridHelper(12,24,0x286071,0x183747);grid.position.y=-1.1;grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid);
+let model=null,wire=false,initial={position:null,target:null};
+function frameModel(obj){const box=new THREE.Box3().setFromObject(obj);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const maxDim=Math.max(size.x,size.y,size.z)||1;const distance=maxDim*2.35;camera.position.set(distance*.95,distance*.7,distance*1.2);camera.near=maxDim/1000;camera.far=maxDim*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.minDistance=maxDim*.45;controls.maxDistance=maxDim*12;initial.position=camera.position.clone();initial.target=controls.target.clone();}
+new GLTFLoader().load('../../assets/lower-control-arm.glb',gltf=>{model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}}});scene.add(model);frameModel(model);},undefined,error=>{console.error('Could not load lower-control-arm.glb',error);document.querySelector('.viewer-help').textContent='Model could not be loaded. Check that assets/lower-control-arm.glb exists in the repository.';});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);resize();
+document.getElementById('reset-view').addEventListener('click',()=>{if(!initial.position)return;camera.position.copy(initial.position);controls.target.copy(initial.target);controls.update();});
+document.getElementById('wireframe').addEventListener('click',e=>{wire=!wire;e.currentTarget.textContent=wire?'SOLID':'WIREFRAME';if(model)model.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.wireframe=wire);}});});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+</script></body></html>
