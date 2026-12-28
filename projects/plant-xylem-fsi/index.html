@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Non-invasive sensor-based investigation of water uptake, transpiration and xylem pressure in plants — Telasari Sai Kiran, IIT Guwahati.">
+<title>Plant Xylem FSI Project | Telasari Sai Kiran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.fsi-page{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:36px clamp(18px,4vw,64px) 90px}
+.fsi-nav{display:flex;justify-content:space-between;gap:16px;margin-bottom:26px}.fsi-nav a{color:#77ded9;text-decoration:none;font:12px 'DM Mono',monospace;letter-spacing:.08em}
+.fsi-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;align-items:stretch}
+.viewer{min-height:520px;position:relative;overflow:hidden;border:1px solid rgba(105,211,215,.28);background:radial-gradient(ellipse at 50% 42%,#17384b 0,#0b1b2a 55%,#06111c 100%)}
+.viewer canvas{width:100%;height:100%;min-height:520px;display:block;touch-action:none}
+.v-label{position:absolute;top:18px;left:20px;color:#76dcd7;font:11px 'DM Mono',monospace;letter-spacing:.12em;z-index:2}
+.v-actions{position:absolute;right:14px;top:14px;z-index:2;display:flex;gap:8px}.v-actions button{background:#102738;border:1px solid #326071;color:#dff9f7;padding:8px 10px;border-radius:4px;cursor:pointer;font:11px 'DM Mono',monospace}
+.v-help{position:absolute;bottom:14px;left:20px;color:#a8bdca;font:11px 'DM Mono',monospace;pointer-events:none}
+.fsi-heading{padding:20px 4px}.fsi-heading .eyebrow{color:#65d8d2;font:11px 'DM Mono',monospace;letter-spacing:.12em}.fsi-heading h1{font:600 clamp(30px,4vw,52px)/1.08 'Space Grotesk',sans-serif;color:#e5f0f7;margin:24px 0}.fsi-heading p{color:#a9bdca;line-height:1.75}.fsi-heading a{display:inline-block;margin-top:20px;color:#70dcd7;text-decoration:none}
+.fsi-content{max-width:1040px;margin:48px auto 0}.fsi-content h2{font:600 clamp(28px,4vw,42px)/1.15 'Space Grotesk',sans-serif;color:#e7f1f7}.fsi-content .lead{font-size:16px;line-height:1.75;color:#b7c9d5;margin-bottom:36px}.fsi-content .section{padding:28px 0;border-top:1px solid rgba(140,180,198,.2)}.fsi-content h3{color:#65d8d2;font:500 20px 'Space Grotesk',sans-serif}.fsi-content p,.fsi-content li{color:#a9bdca;line-height:1.75}.fsi-content .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fsi-content figure{margin:18px 0}.fsi-content img{width:100%;height:auto;border:1px solid rgba(140,180,198,.18);border-radius:5px}.fsi-content figcaption{font-size:12px;color:#91aab8;margin-top:8px}.fsi-content .single-media{width:100%;margin:22px 0}.fsi-content .single-media figure{width:100%;margin:0}.fsi-content .single-media img{display:block;width:100%;max-height:680px;object-fit:contain;background:rgba(255,255,255,.025)}.fsi-content .calibration-media{margin-top:32px}.fsi-content .equation{padding:18px;border:1px solid rgba(105,211,215,.25);color:#dff9f7;background:rgba(20,55,70,.25);font:18px 'DM Mono',monospace;margin:16px 0}.fsi-content .note{font-size:12px;color:#829aa8}
+@media(max-width:850px){.fsi-hero{grid-template-columns:1fr}.viewer,.viewer canvas{min-height:390px}}@media(max-width:620px){.fsi-content .gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="flow-canvas" aria-hidden="true"></canvas><div class="grid-overlay"></div><div class="cursor-glow"></div>
+<main class="fsi-page">
+<nav class="fsi-nav"><a href="../../">← TELASARI SAI KIRAN / PORTFOLIO</a><a href="../../#projects">ALL PROJECTS ↗</a></nav>
+<section class="fsi-hero">
+<div class="viewer">
+<span class="v-label">3D CAD / BRANCHED XYLEM GEOMETRY</span>
+<div class="v-actions"><button id="reset-view" type="button">RESET VIEW</button><button id="wire-toggle" type="button">WIREFRAME</button></div>
+<canvas id="xylem-viewer"></canvas><p class="v-help" id="viewer-status">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+</div>
+<div class="fsi-heading">
+<p class="eyebrow">M.TECH RESEARCH PROJECT · IIT GUWAHATI</p>
+<h1>Modelling Fluid–Structure Interactions and Transport Phenomena in Plants</h1>
+<p>Experimental and numerical investigation of water transport in mung bean (<i>Vigna radiata</i>), combining sensor-based monitoring, hydraulic pressure estimation and branched-xylem fluid–structure interaction modelling.</p>
+<p><strong>Tools:</strong> COMSOL Multiphysics · SolidWorks · Arduino · MATLAB</p>
+<a href="../../#projects">← Back to selected projects</a>
+</div>
+</section>
+<section class="fsi-content">
+<h2>Research overview</h2>
+<p class="lead">The work investigates plant water uptake and transpiration through a two-chamber experimental arrangement and a numerical model of water transport through xylem vessels. Sensor measurements are used to characterize soil water availability and chamber humidity, while hydraulic relations provide estimates of xylem pressure variation.</p>
+<div class="section"><h3>01 / Experimental setup</h3>
+<p>The plant is arranged across two transparent chambers: roots and soil in the lower chamber, and leaves in the upper chamber. The stem passes through the middle measurement zone. Soil moisture, upper-chamber temperature and relative humidity, and stem optical response are monitored using sensor-based instrumentation.</p>
+<div class="single-media">
+<figure><img src="../../assets/transpiration.gif" alt="Animated plant transpiration experimental setup"><figcaption>Animated two-chamber plant transpiration experimental setup</figcaption></figure>
+</div></div>
+<div class="section"><h3>02 / Sensors and data acquisition</h3>
+<ul>
+<li><strong>YL-69:</strong> soil moisture measurement through analog output to Arduino Uno.</li>
+<li><strong>DHT22:</strong> upper-chamber temperature and relative humidity measurement.</li>
+<li><strong>MAX30105 optical modules:</strong> infrared source and detector roles for stem optical response monitoring.</li>
+<li><strong>Arduino Uno:</strong> sensor interfacing and data acquisition.</li>
+</ul>
+<div class="single-media">
+<figure><img src="../../assets/sensor-wiring-overview.jpeg" alt="Sensor wiring overview"><figcaption>Sensor wiring and data acquisition arrangement</figcaption></figure>
+</div>
+<div class="single-media calibration-media">
+<figure><img src="../../assets/yl69-sigmoid-calibration.png" alt="YL-69 sigmoid calibration curve"><figcaption>YL-69 sigmoid calibration · reported R² = 0.99673</figcaption></figure>
+</div></div>
+<div class="section"><h3>03 / Hydraulic modelling and pressure estimation</h3>
+<p>Water uptake rate is estimated from changes in soil water content over time, with appropriate consideration of evaporation and plant water storage. The hydraulic pressure gradient is estimated using a Hagen–Poiseuille-based relation for parallel xylem vessels.</p>
+<div class="equation">ΔP = (8 μ L Q) / (π Σ rᵢ⁴)</div>
+<p>Here μ is dynamic viscosity, L is vessel length, Q is volumetric flow rate and rᵢ is the radius of each vessel. Gravity and capillary contributions are considered where physically applicable.</p>
+</div>
+<div class="section"><h3>04 / Branched xylem geometry and FSI model</h3>
+<p>The 3D model shown above represents the branched xylem geometry used to study fluid transport through vessel lumens and the mechanical response of surrounding xylem tissue. The fluid domain represents water inside the lumen, while the surrounding wall is treated as an elastic solid. Fluid pressure loading and wall deformation are coupled through the fluid–structure interaction formulation.</p>
+<p>The numerical study considers vessel branching, lumen dimensions, elastic properties of the surrounding tissue and pressure boundary conditions. The 3D model is provided for interactive geometry inspection; it should not be interpreted as a measured deformation result.</p>
+</div>
+<div class="section"><h3>05 / Current research status</h3>
+<p>The work combines experimental setup development, sensor calibration, hydraulic modelling and numerical FSI investigation. Sensor calibration and initial experimental characterization support the next stages of controlled plant experiments and model comparison.</p>
+<p class="note">Experimental observations, model assumptions and numerical predictions are distinct stages of the research; the page does not present preliminary optical response as a direct measurement of xylem flow or pressure.</p>
+</div>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('xylem-viewer'),scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,.01,100000);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.screenSpacePanning=true;
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x142638,2));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(4,7,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0x54d9e3,1.2);fill.position.set(-5,2,-4);scene.add(fill);
+const grid=new THREE.GridHelper(12,24,0x286071,0x183747);grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
+let model=null,wire=false,homePos=null,homeTarget=null;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function frame(obj){const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const d=Math.max(size.x,size.y,size.z)||1;camera.position.set(d*1.9,d*1.3,d*2.3);camera.near=d/1000;camera.far=d*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.minDistance=d*.4;controls.maxDistance=d*12;homePos=camera.position.clone();homeTarget=controls.target.clone();}
+new GLTFLoader().load('../../assets/branchxylemmodel.glb',gltf=>{model=gltf.scene;model.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.side=THREE.DoubleSide);}});scene.add(model);frame(model);document.getElementById('viewer-status').textContent='Model loaded · Drag to rotate · Scroll to zoom · Right-drag to pan';resize();},undefined,error=>{console.error(error);document.getElementById('viewer-status').textContent='Model not loaded. Check exact filename: assets/branchxylemmodel.glb';});
+document.getElementById('reset-view').addEventListener('click',()=>{if(!homePos)return;camera.position.copy(homePos);controls.target.copy(homeTarget);controls.update();});
+document.getElementById('wire-toggle').addEventListener('click',()=>{if(!model)return;wire=!wire;model.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.wireframe=wire);}});});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}resize();animate();window.addEventListener('resize',resize);
+</script>
+</body></html>
