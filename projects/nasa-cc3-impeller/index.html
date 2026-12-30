@@ -15,10 +15,174 @@
 <div class="cc3section"><h3>05 / Tools and methods</h3><div class="cc3tags"><span>SolidWorks</span><span>ANSYS Mechanical</span><span>ANSYS CFD</span><span>MATLAB</span><span>G3 TOLERANCE MODELLING</span></div></div></section></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
-const c=document.getElementById('model'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.01,100000),renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;const controls=new OrbitControls(camera,c);controls.enableDamping=true;controls.screenSpacePanning=true;scene.add(new THREE.HemisphereLight(0xdaf7ff,0x182638,2));const l=new THREE.DirectionalLight(0xffffff,2.5);l.position.set(4,7,6);scene.add(l);const f=new THREE.DirectionalLight(0x66dce5,1.1);f.position.set(-5,2,-4);scene.add(f);let model,wire=false,home;
-function resize(){let w=c.clientWidth,h=c.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-function fit(o){let b=new THREE.Box3().setFromObject(o),s=b.getSize(new THREE.Vector3()),m=b.getCenter(new THREE.Vector3());o.position.sub(m);let d=Math.max(s.x,s.y,s.z)||1;camera.position.set(d*1.8,d*1.25,d*2.2);camera.near=d/1000;camera.far=d*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.minDistance=d*.35;controls.maxDistance=d*12;home=camera.position.clone()}
-new GLTFLoader().load('../../assets/nasacc3.glb',g=>{model=g.scene;model.traverse(o=>{if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.side=THREE.DoubleSide)}});scene.add(model);fit(model);document.getElementById('status').textContent='Model loaded · Drag to rotate · Scroll to zoom · Right-drag to pan';resize()},undefined,()=>document.getElementById('status').textContent='Model not loaded — check assets/nasacc3.glb');
-document.getElementById('reset').onclick=()=>{if(home){camera.position.copy(home);controls.target.set(0,0,0);controls.update()}};document.getElementById('wire').onclick=()=>{if(!model)return;wire=!wire;model.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.wireframe=wire)})};function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)}resize();loop();window.addEventListener('resize',resize);
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const c = document.getElementById('model');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  38, 1, 0.01, 100000
+);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: c,
+  antialias: true,
+  alpha: true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+// Mouse controls
+const controls = new OrbitControls(camera, c);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.screenSpacePanning = true;
+
+// Lighting - front side illumination
+scene.add(
+  new THREE.HemisphereLight(0xdaf7ff, 0x182638, 2)
+);
+
+const frontLight = new THREE.DirectionalLight(
+  0xffffff, 3
+);
+frontLight.position.set(-4, 7, -6);
+scene.add(frontLight);
+
+const fillLight = new THREE.DirectionalLight(
+  0x66dce5, 1.5
+);
+fillLight.position.set(5, 2, 5);
+scene.add(fillLight);
+
+let model;
+let wire = false;
+let home;
+
+// Resize canvas
+function resize() {
+  const w = c.clientWidth;
+  const h = c.clientHeight;
+
+  renderer.setSize(w, h, false);
+
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+// Initial front-side camera view
+function fit(o) {
+  const b = new THREE.Box3().setFromObject(o);
+
+  const s = b.getSize(new THREE.Vector3());
+  const m = b.getCenter(new THREE.Vector3());
+
+  o.position.sub(m);
+
+  const d = Math.max(s.x, s.y, s.z) || 1;
+
+  // Changed camera direction to opposite side
+  camera.position.set(
+    d * 1.8,
+    d * 1.25,
+    -d * 2.2
+  );
+
+  camera.near = d / 1000;
+  camera.far = d * 100;
+
+  camera.updateProjectionMatrix();
+
+  controls.target.set(0, 0, 0);
+
+  controls.minDistance = d * 0.35;
+  controls.maxDistance = d * 12;
+
+  home = camera.position.clone();
+}
+
+// Load NASA CC3 impeller GLB
+new GLTFLoader().load(
+  '../../assets/nasacc3.glb',
+
+  (g) => {
+    model = g.scene;
+
+    model.traverse((o) => {
+      if (o.isMesh && o.material) {
+        const materials = Array.isArray(o.material)
+          ? o.material
+          : [o.material];
+
+        materials.forEach((m) => {
+          m.side = THREE.DoubleSide;
+          m.needsUpdate = true;
+        });
+      }
+    });
+
+    scene.add(model);
+
+    fit(model);
+
+    document.getElementById('status').textContent =
+      'Model loaded · Drag to rotate · Scroll to zoom · Right-drag to pan';
+
+    resize();
+  },
+
+  undefined,
+
+  () => {
+    document.getElementById('status').textContent =
+      'Model not loaded — check assets/nasacc3.glb';
+  }
+);
+
+// Reset camera
+document.getElementById('reset').onclick = () => {
+  if (home) {
+    camera.position.copy(home);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+};
+
+// Wireframe toggle
+document.getElementById('wire').onclick = () => {
+  if (!model) return;
+
+  wire = !wire;
+
+  model.traverse((o) => {
+    if (o.isMesh) {
+      const materials = Array.isArray(o.material)
+        ? o.material
+        : [o.material];
+
+      materials.forEach((m) => {
+        m.wireframe = wire;
+      });
+    }
+  });
+};
+
+// Render loop
+function loop() {
+  requestAnimationFrame(loop);
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+resize();
+loop();
+
+window.addEventListener('resize', resize);
+
 </script></body></html>
