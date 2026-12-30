@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Coach Waste Management System | Telasari Sai Kiran</title>
+<style>
+:root{--bg:#071521;--panel:#0b1d2b;--line:rgba(126,220,218,.22);--cyan:#72ded6;--muted:#a8bac6;--white:#eaf3f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.65}a{color:var(--cyan)}.wrap{width:min(1180px,92%);margin:auto}.top{padding:34px 0 20px;border-bottom:1px solid var(--line)}.eyebrow,.tag{font:11px/1.5 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(30px,4vw,52px);line-height:1.12;max-width:950px;margin:15px 0}.intro{max-width:850px;color:var(--muted);font-size:16px}.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;padding:28px 0}.viewer,.summary,.section{background:linear-gradient(145deg,#0d2636,#091925);border:1px solid var(--line);border-radius:12px;overflow:hidden}.viewer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.viewer-head strong{font-size:13px;letter-spacing:1px}.viewer canvas{display:block;width:100%;height:430px;touch-action:none}.controls{display:flex;gap:9px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}button{background:#102d3e;color:var(--white);border:1px solid #376477;padding:9px 13px;border-radius:5px;cursor:pointer;font:12px ui-monospace,monospace}button:hover{border-color:var(--cyan);color:var(--cyan)}#status{font-size:11px;color:var(--muted);padding:0 17px 14px}.summary{padding:24px}.summary h2{font-size:25px;line-height:1.2;margin:8px 0 14px}.summary p{color:var(--muted)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.fact{padding:12px;background:#0b2231;border:1px solid var(--line);border-radius:7px}.fact b{display:block;color:var(--cyan);font-size:18px}.fact span{font-size:11px;color:var(--muted)}.section{padding:24px;margin:18px 0}.section h2{font-size:22px;margin:0 0 12px}.section p,.section li{color:var(--muted)}.section ul,.section ol{padding-left:22px}.drawing{width:100%;display:block;border-radius:7px;border:1px solid var(--line);margin-top:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.specs{width:100%;border-collapse:collapse}.specs td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--muted)}.specs td:first-child{color:var(--white);width:58%}.note{font-size:12px;color:#91a9b6!important}.back{display:inline-block;margin:18px 0 40px;text-decoration:none}.pill{display:inline-block;border:1px solid var(--line);padding:5px 9px;margin:4px 5px 0 0;color:#b9d1d9;font:10px ui-monospace,monospace;letter-spacing:.5px}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.viewer canvas{height:350px}.facts{grid-template-columns:1fr 1fr}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top wrap">
+  <div class="eyebrow">Mechanical Design · Railway Coach Application · 3D CAD Project</div>
+  <h1>Design of an Eco-Friendly Onboard Waste Management System for Railway Coaches</h1>
+  <p class="intro">A compact, passenger-accessible waste bin concept with two internal disposal inlets and an externally accessible hinged collection door. The design is developed as a 3D CAD concept; prototype testing has not yet been carried out.</p>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="viewer">
+    <div class="viewer-head"><strong>INTERACTIVE 3D CAD MODEL</strong><span class="tag">GLB · ORBIT VIEW</span></div>
+    <canvas id="model"></canvas>
+    <div class="controls"><button id="reset">RESET VIEW</button><button id="wire">WIREFRAME</button></div>
+    <div id="status">Loading 3D model…</div>
+  </div>
+  <aside class="summary">
+    <div class="eyebrow">PROJECT OVERVIEW</div>
+    <h2>Passenger-side disposal. Outside-side collection.</h2>
+    <p>The tapered bin is positioned below the coach window between the lower berths. Two Ø80 mm openings face passengers, while a bottom-hinged rear door allows cleaning staff to remove the waste bags from outside the coach.</p>
+    <div class="facts">
+      <div class="fact"><b>450 mm</b><span>Overall height</span></div>
+      <div class="fact"><b>2 × Ø80</b><span>Waste inlets</span></div>
+      <div class="fact"><b>~30 L</b><span>Internal volume</span></div>
+      <div class="fact"><b>~20 L</b><span>Effective bag capacity</span></div>
+    </div>
+    <div style="margin-top:18px"><span class="pill">SOLIDWORKS</span><span class="pill">PRODUCT DESIGN</span><span class="pill">RAILWAY APPLICATION</span><span class="pill">CAD MODELLING</span></div>
+  </aside>
+</section>
+<section class="section">
+  <div class="eyebrow">DESIGN DRAWING</div><h2>Multi-view layout and coach integration</h2>
+  <p>The drawing shows the front inlets, tapered enclosure, rear hinged access door and the proposed position between the lower berths.</p>
+  <img class="drawing" src="../../assets/dustbin_all_views.webp" alt="Railway coach waste bin engineering drawing with front, side, rear, top and isometric views">
+  <p class="note">Concept drawing supplied for this project. Dimensions are in millimetres; coach layout is schematic and not to scale.</p>
+</section>
+<div class="grid">
+<section class="section"><div class="eyebrow">PROBLEM & OBJECTIVES</div><h2>Design intent</h2>
+<p>Food wrappers, paper cups and bottles can accumulate under seats and near windows during journeys. The proposed arrangement aims to make disposal convenient while keeping collection activity away from the passenger aisle.</p>
+<ul><li>Place waste inlets within reach of seated passengers.</li><li>Enable collection from outside the coach during scheduled halts.</li><li>Minimise floor-space use between lower berths.</li><li>Keep the enclosure simple to clean and maintain.</li></ul>
+</section>
+<section class="section"><div class="eyebrow">KEY DIMENSIONS</div><h2>Reference specifications</h2>
+<table class="specs"><tr><td>Height</td><td>450 mm</td></tr><tr><td>Width (top / bottom)</td><td>350 / 305 mm</td></tr><tr><td>Depth (top / bottom)</td><td>250 / 205 mm</td></tr><tr><td>Waste inlets</td><td>2 × Ø80 mm</td></tr><tr><td>CAD wall thickness</td><td>5 mm</td></tr><tr><td>Total internal volume</td><td>About 30 L</td></tr><tr><td>Effective capacity</td><td>About 20 L (2 × 10 L)</td></tr></table>
+</section>
+</div>
+<section class="section"><div class="eyebrow">WORKING PRINCIPLE</div><h2>Waste collection sequence</h2>
+<ol><li>Passenger drops waste through either front inlet.</li><li>Waste is directed into the bag positioned behind that inlet.</li><li>At a scheduled halt, staff unlock the rear access door from outside.</li><li>Filled bags are removed and replaced with empty bags.</li><li>The door is closed and positively locked before departure.</li></ol>
+</section>
+<div class="grid">
+<section class="section"><div class="eyebrow">MATERIAL & MANUFACTURING</div><h2>Proposed construction</h2>
+<p>SS 304 sheet of approximately 1.2 mm is proposed for corrosion resistance and ease of cleaning. The 5 mm wall thickness in the CAD model is for visualisation and is not the proposed sheet thickness.</p>
+<p>Possible processes include laser cutting, sheet bending and welding, with commercially available hinges and a positive locking arrangement.</p>
+<p class="note">The estimated empty mass is approximately 7 kg and requires confirmation after detailed sheet-metal design.</p>
+</section>
+<section class="section"><div class="eyebrow">ADVANTAGES & LIMITATIONS</div><h2>Design considerations</h2>
+<ul><li>Convenient access may encourage correct waste disposal.</li><li>External collection can reduce disturbance to passengers.</li><li>Two bags can support wet/dry segregation when labelled.</li><li>Small capacity may require frequent emptying.</li><li>Coach-wall opening and outward door need railway approval and a fail-safe positive lock.</li><li>Wet waste needs odour and leakage control.</li></ul>
+</section>
+</div>
+<section class="section"><div class="eyebrow">FUTURE DEVELOPMENT</div><h2>Next engineering steps</h2>
+<ul><li>Develop a positive-lock mechanism with an open-door indicator.</li><li>Integrate a fill-level sensor for maintenance staff.</li><li>Design a removable liner tray to contain leakage.</li><li>Perform structural assessment of the enclosure, hinges and coach-wall interface.</li><li>Build and evaluate a full-scale prototype before service consideration.</li></ul>
+<p class="note">This is a CAD concept, not a tested railway installation. Structural, fire, hygiene and operational safety reviews are required before implementation.</p>
+</section>
+<a class="back" href="../../index.html#projects">← Back to all projects</a>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const c=document.getElementById('model');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,.01,100000);
+const renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,c);controls.enableDamping=true;controls.dampingFactor=.06;controls.screenSpacePanning=true;
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x182638,2.1));
+const key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(4,7,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0x72dfe0,1.5);fill.position.set(-5,3,-4);scene.add(fill);
+let model,wire=false,home;
+function resize(){const w=c.clientWidth,h=c.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function fit(o){const box=new THREE.Box3().setFromObject(o);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());o.position.sub(center);const d=Math.max(size.x,size.y,size.z)||1;camera.position.set(d*1.8,d*1.25,d*2.2);camera.near=d/1000;camera.far=d*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.minDistance=d*.35;controls.maxDistance=d*12;home=camera.position.clone();controls.update();}
+new GLTFLoader().load('../../assets/dustbin.glb',g=>{model=g.scene;model.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.side=THREE.DoubleSide;m.needsUpdate=true;});}});scene.add(model);fit(model);resize();document.getElementById('status').textContent='Model loaded · Drag to rotate · Scroll to zoom · Right-drag to pan';},undefined,()=>{document.getElementById('status').textContent='Model not loaded — check assets/dustbin.glb';});
+document.getElementById('reset').onclick=()=>{if(home){camera.position.copy(home);controls.target.set(0,0,0);controls.update();}};
+document.getElementById('wire').onclick=()=>{if(!model)return;wire=!wire;model.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.wireframe=wire);}});};
+function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);}resize();loop();window.addEventListener('resize',resize);
+</script>
+</body>
+</html>
