@@ -466,13 +466,23 @@
   }
 }
 
-/* NASA CC3 centrifugal compressor animation */
+
+/* ==========================================
+   NASA CC3 - CENTRIFUGAL COMPRESSOR
+   Volute casing + backward-curved impeller
+========================================== */
 
 .cc3-compressor-art {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 50%, #123b4d, #071a28 75%);
+    radial-gradient(
+      ellipse at 48% 52%,
+      #123b4d 0%,
+      #0b2637 48%,
+      #071521 100%
+    );
+  border: 1px solid rgba(112, 221, 214, 0.15);
 }
 
 .cc3-compressor-svg {
@@ -480,34 +490,66 @@
   width: 100%;
   height: 100%;
   min-height: 320px;
+  overflow: visible;
 }
 
+/* Impeller rotation: centre matches SVG hub (300,240) */
 .cc3-rotor {
   transform-box: view-box;
-  transform-origin: 390px 210px;
+  transform-origin: 300px 240px;
   animation: cc3ImpellerRotation 12s linear infinite;
 }
 
+/* Airflow moving through inlet and outlet */
 .cc3-airflow {
   animation: cc3AirMovement 1.5s linear infinite;
 }
 
+/* Subtle casing illumination */
+.cc3-compressor-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(103, 224, 215, 0.035) 50%,
+      transparent 65%
+    );
+}
+
+/* Animation keyframes */
 @keyframes cc3ImpellerRotation {
+  from {
+    transform: rotate(0deg);
+  }
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes cc3AirMovement {
+  from {
+    stroke-dashoffset: 0;
+  }
   to {
     stroke-dashoffset: -42;
   }
 }
 
+/* Responsive sizing */
+@media (max-width: 768px) {
+  .cc3-compressor-svg {
+    min-height: 280px;
+  }
+}
+
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .cc3-rotor,
   .cc3-airflow {
     animation: none;
   }
 }
-
