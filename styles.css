@@ -410,3 +410,59 @@
  .control-arm-svg{min-height:235px}
 }
 
+/* Cylinder Wake Control - animated project cover */
+.project-image.cylinder-wake-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 320px;
+  background:
+    radial-gradient(ellipse at 40% 50%, #10394b, transparent 65%),
+    linear-gradient(145deg, #0b2330, #071521);
+}
+
+.cylinder-flow-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+
+.cylinder-flow-svg .wake-streams path {
+  stroke-dasharray: 12 12;
+  animation: cylinderFlowMove 1.5s linear infinite;
+}
+
+.cylinder-flow-svg .wake-streams path:nth-child(even) {
+  animation-duration: 2s;
+}
+
+.cylinder-flow-svg .wake-region path {
+  animation: wakePulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes cylinderFlowMove {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes wakePulse {
+  from { opacity: .3; }
+  to { opacity: .95; }
+}
+
+@media (max-width: 760px) {
+  .project-image.cylinder-wake-art,
+  .cylinder-flow-svg {
+    min-height: 235px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cylinder-flow-svg .wake-streams path,
+  .cylinder-flow-svg .wake-region path {
+    animation: none !important;
+  }
+}
+
